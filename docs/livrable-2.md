@@ -25,7 +25,19 @@ Ce document présente la conception détaillée et l'implémentation du domaine 
 
 ## 3. Hypothèses et décisions de conception
 
-À compléter.
+- Le randonneur est une entité et une racine d'agrégat. Son identifiant est `hikerId` et son adresse courriel est unique et non modifiable.
+- Les coordonnées d'urgence, la certification et la décharge de responsabilité sont des objets-valeurs appartenant à l'agrégat du randonneur.
+- La certification est facultative et permet au randonneur de devenir organisateur.
+- Le code d'invitation constitue un agrégat distinct permettant de contrôler son utilisation unique.
+- Les statuts d'adhésion et les niveaux d'habileté sont représentés par des énumérations.
+- Lors d'une mise à jour du profil, les champs non renseignés conservent leur valeur actuelle.
+- Les références entre agrégats distincts utilisent leurs identifiants.
+- Les fabriques et les dépôts sont définis par des interfaces et leurs implémentations temporaires sont fournies dans les sources de test.
+- Les rappels sont construits sous forme d'objets-valeurs contenant les informations nécessaires à l'envoi du courriel.
+- Seuls les randonneurs ayant une inscription confirmée reçoivent un rappel.
+- L'indisponibilité du service météorologique n'empêche pas l'envoi des rappels.
+- L'échec d'un envoi est journalisé et n'interrompt pas les autres envois.
+- Les services externes de courriel et de météo sont représentés par des interfaces dans la couche application.
 
 ## 4. Modèles du domaine
 
@@ -35,9 +47,103 @@ Ce document présente la conception détaillée et l'implémentation du domaine 
 
 ### 4.3 Gestion des randonneurs
 
+```mermaid
+classDiagram
+    class Hiker {
+        <<AggregateRoot>>
+        +String email
+        +String firstName
+        +String lastName
+        +String phone
+        +String address
+        +LocalDate birthDate
+        +updateProfile()
+        +updateMembership()
+        +assignCertification()
+    }
+
+    class EmergencyContact {
+        <<ValueObject>>
+        +String name
+        +String phone
+    }
+
+    class Certification {
+        <<ValueObject>>
+        +String certificateNumber
+        +LocalDate issueDate
+        +LocalDate expiryDate
+        +SkillLevel organizerLevel
+    }
+
+    class MembershipStatus {
+        <<enumeration>>
+        ACTIVE
+        EXPIRED
+        SUSPENDED
+    }
+
+    class SkillLevel {
+        <<enumeration>>
+        BEGINNER
+        INTERMEDIATE
+        ADVANCED
+        EXPERT
+    }
+
+    class LiabilityWaiver {
+        <<ValueObject>>
+        +Boolean accepted
+        +String guardianName
+    }
+
+    Hiker "1" o-- "1" EmergencyContact
+    Hiker "1" o-- "0..1" Certification
+    Hiker "1" o-- "1" LiabilityWaiver
+    Hiker --> MembershipStatus
+    Hiker --> SkillLevel
+```
+
 ### 4.4 Gestion des sentiers
 
 ### 4.5 Communication et accès
+
+
+```mermaid
+classDiagram
+    class ReminderMessage {
+        <<ValueObject>>
+        +String recipientEmail
+        +LocalDate date
+        +LocalTime startTime
+        +String trailName
+        +String startingPoint
+        +String weatherWarning
+    }
+
+    class WeatherForecast {
+        <<ValueObject>>
+        +Boolean rainExpected
+        +Boolean snowExpected
+        +hasWeatherWarning() Boolean
+    }
+
+    class UserRole {
+        <<enumeration>>
+        HIKER
+        ORGANIZER
+        ADMINISTRATOR
+    }
+
+    class UserIdentity {
+        <<ValueObject>>
+        +String userId
+        +UserRole role
+    }
+
+    UserIdentity --> UserRole
+```
+
 
 ## 5. Réalisations des cas d'utilisation
 
@@ -55,9 +161,204 @@ Ce document présente la conception détaillée et l'implémentation du domaine 
 
 ### 5.7 CU-07 : Register Hiker
 
+#### Niveau 1
+
+```mermaid
+sequenceDiagram
+    actor V as Visitor
+    participant UC as RegisterHiker
+    participant F as HikerManagementFacade
+
+    V->>UC: registerHiker(request)
+    UC->>F: registerHiker(request)
+    F-->>UC: hiker
+    UC-->>V: HikerDto
+```
+
+#### Niveau 2
+
+```mermaid
+sequenceDiagram
+    participant F as HikerManagementFacade
+    participant IR as InvitationCodeRepository
+    participant I as InvitationCode
+    participant HR as HikerRepository
+    participant HF as HikerFactory
+    participant H as Hiker
+    participant E as DomainEventPublisher
+
+    F->>IR: findByCode(invitationCode)
+    IR-->>F: invitation
+    F->>HR: findByEmail(email)
+    HR-->>F: existingHiker
+
+    alt Invalid code, duplicate email or invalid information
+        F-->>F: Reject registration
+    else Valid registration
+        F->>HF: create(request)
+        HF->>H: create with ACTIVE membership
+        HF-->>F: hiker
+        F->>HR: save(hiker)
+        F->>I: markAsUsed()
+        F->>IR: save(invitation)
+        F->>E: publish(HikerRegistered)
+        F->>E: publish(InvitationCodeUsed)
+        F-->>F: Return hiker
+    end
+```
+
 ### 5.8 CU-08 : Update Hiker
 
+#### Update Hiker Profile - Niveau 1
+
+```mermaid
+sequenceDiagram
+    actor H as Hiker
+    participant UC as UpdateHiker
+    participant F as HikerManagementFacade
+
+    H->>UC: updateHikerProfile(request)
+    UC->>F: updateProfile(request)
+    F-->>UC: updatedHiker
+    UC-->>H: HikerDto
+```
+
+#### Update Hiker Profile - Niveau 2
+
+```mermaid
+sequenceDiagram
+    participant F as HikerManagementFacade
+    participant R as HikerRepository
+    participant H as Hiker
+    participant E as DomainEventPublisher
+
+    F->>R: findById(hikerId)
+    R-->>F: hiker
+
+    alt Unauthenticated, unauthorized or invalid request
+        F-->>F: Reject update
+    else Valid request
+        F->>H: updateProfile(request)
+        F->>R: save(hiker)
+        F->>E: publish(HikerProfileUpdated)
+        F-->>F: Return updated hiker
+    end
+```
+
+#### Administrator Update - Niveau 1
+
+```mermaid
+sequenceDiagram
+    actor A as Administrator
+    participant UC as UpdateHiker
+    participant F as HikerManagementFacade
+
+    A->>UC: updateHikerByAdministrator(request)
+    UC->>F: updateByAdministrator(request)
+    F-->>UC: updatedHiker
+    UC-->>A: HikerDto
+```
+
+#### Administrator Update - Niveau 2
+
+```mermaid
+sequenceDiagram
+    participant F as HikerManagementFacade
+    participant R as HikerRepository
+    participant H as Hiker
+    participant E as DomainEventPublisher
+
+    F->>R: findById(hikerId)
+    R-->>F: hiker
+
+    alt Unauthorized, unknown hiker or invalid certification
+        F-->>F: Reject update
+    else Valid request
+        opt Membership status provided
+            F->>H: updateMembership(status)
+            F->>E: publish(MembershipStatusChanged)
+        end
+        opt Certification provided
+            F->>H: assignCertification(certification)
+            F->>E: publish(CertificationAssigned)
+        end
+        F->>R: save(hiker)
+        F-->>F: Return updated hiker
+    end
+```
+
 ### 5.9 CU-11 : Send Hike Reminder
+
+#### Niveau 1
+
+```mermaid
+sequenceDiagram
+    actor S as System
+    participant UC as SendHikeReminder
+    participant HF as HikeManagementFacade
+    participant RF as RegistrationFacade
+    participant UF as HikerManagementFacade
+    participant CF as CommunicationFacade
+
+    S->>UC: sendHikeReminders(request)
+    UC->>HF: findHikesForTomorrow(currentTime)
+    HF-->>UC: nonCancelledHikes
+
+    loop Each hike
+        UC->>RF: findConfirmedRegistrations(hikeId)
+        RF-->>UC: confirmedRegistrations
+        UC->>CF: getWeatherForecast(trailhead, date)
+        CF-->>UC: forecast or unavailable
+
+        loop Each confirmed registration
+            UC->>UF: findHiker(hikerId)
+            UF-->>UC: hiker
+            UC->>CF: sendReminder(hiker, hike, forecast)
+            CF-->>UC: success or failure
+        end
+    end
+
+    UC-->>S: numberOfEmailsSent
+```
+
+#### Niveau 2
+
+```mermaid
+sequenceDiagram
+    participant F as CommunicationFacade
+    participant W as WeatherService
+    participant M as ReminderMessage
+    participant E as EmailService
+    participant L as Logger
+
+    F->>W: getForecast(trailhead, date)
+
+    alt Weather service available
+        W-->>F: forecast
+    else Weather service unavailable
+        W-->>F: unavailable
+    end
+
+    F->>F: return forecast or unavailable
+
+    loop Each sendReminder call
+        F->>M: create(hiker, hike)
+
+        opt Rain or snow predicted
+            F->>M: addWeatherWarning()
+        end
+
+        F->>E: send(email, message)
+
+        alt Email sent successfully
+            E-->>F: success
+        else Email delivery fails
+            E-->>F: failure
+            F->>L: logFailure()
+        end
+    end
+```
+
 
 ## 6. Déclaration d'utilisation de l'IA générative
 
