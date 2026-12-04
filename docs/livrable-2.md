@@ -18,10 +18,11 @@ Ce document présente la conception détaillée et l'implémentation du domaine 
 
 ## 2. Description de l'équipe et des rôles
 
-| Membre | Responsabilités réalisées | Contribution |
+| Membre | Responsabilités | Contribution |
 |---|---|---|
-| Mariella Azar | À compléter | À confirmer |
-| Sunanda Datta | À compléter | À confirmer |
+| Mariella Azar | Modélisation des sous-domaines de gestion des randonneurs et de communication. Réalisation des diagrammes de classes et de séquence des CU07, CU08 et CU11. Implémentation des classes du domaine, des cas d'utilisation, des stubs et des définitions d'étapes Cucumber associés. Configuration initiale de Cucumber. | 50% |
+| Sunanda Datta | Modélisation des sous-domaines de gestion des randonnées, des inscriptions et des sentiers. Réalisation des diagrammes de classes et de séquence des CU01 à CU06. Implémentation des classes du domaine, des cas d'utilisation, des stubs et des définitions d'étapes Cucumber associés. Configuration du workflow GitHub Actions. | 50% |
+|Travail collaboratif|Intégration des sous-domaines, vérification des contrats Cucumber, correction des erreurs, révision de la documentation et préparation de la remise finale.|-|
 
 ## 3. Hypothèses et décisions de conception
 
