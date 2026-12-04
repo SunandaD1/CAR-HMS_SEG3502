@@ -833,8 +833,23 @@ sequenceDiagram
 
 ## 7. Intégration continue
 
-- Première exécution des contrats :
-- Exécution finale des contrats :
+### Exécution initiale (avant implémentation)
+
+Une première exécution manuelle du workflow GitHub Actions a été réalisée avant l'implémentation de la logique métier des cas d'utilisation.
+
+- Branche : livrable2
+- Commit : efd5b45
+- Résultat : Échec attendu
+- Nombre de tests : 59
+- Tests réussis : 1
+- Tests échoués : 58
+- Lien vers l'exécution : [Exécution initiale](https://github.com/SunandaD1/CAR-HMS_SEG3502/actions/runs/47277880397)
+
+Les six scénarios du CU01 échouent avec une erreur NotImplementedError, puisque la logique métier n'est pas encore implémentée. Les autres scénarios échouent en raison de définitions d'étapes Cucumber manquantes.
+
+### Exécution finale (après implémentation)
+
+À compléter après l'implémentation des cas d'utilisation.
 
 ## 8. Références
 
