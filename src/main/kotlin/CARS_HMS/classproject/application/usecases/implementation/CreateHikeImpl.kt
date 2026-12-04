@@ -3,11 +3,16 @@
 import CARS_HMS.classproject.application.usecases.CreateHike
 import CARS_HMS.classproject.application.dtos.queries.CreateHikeRequest
 import CARS_HMS.classproject.application.dtos.responses.HikeDto
+import CARS_HMS.classproject.domain.hikemanagement.*
+import CARS_HMS.classproject.domain.trailmanagement.*
 
-class CreateHikeImpl : CreateHike {
+class CreateHikeImpl(
+    private val hikeRepository: HikeRepository,
+    private val hikeFactory: HikeFactory,
+    private val trailRepository: TrailRepository
+) : CreateHike {
+
     override fun createHike(request: CreateHikeRequest): HikeDto {
         TODO("CreateHike not implemented yet")
     }
-
 }
-
