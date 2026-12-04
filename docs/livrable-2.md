@@ -7,8 +7,8 @@
 **Professeur :** Kalonji Kalala
 
 **Membres :**
-- Mariella Azar
-- Sunanda Datta
+- Mariella Azar — 300388875 (GitHub : MariellaAzar)
+- Sunanda Datta — 300371606 (GitHub : SunandaD1)
 
 **Date :** 2 décembre 2026
 
@@ -38,12 +38,91 @@ Ce document présente la conception détaillée et l'implémentation du domaine 
 - L'indisponibilité du service météorologique n'empêche pas l'envoi des rappels.
 - L'échec d'un envoi est journalisé et n'interrompt pas les autres envois.
 - Les services externes de courriel et de météo sont représentés par des interfaces dans la couche application.
+- La randonnée (`Hike`), l'inscription (`Registration`) et le sentier (`Trail`) sont des racines d'agrégats distinctes.
+- L'horaire et les détails d'annulation d'une randonnée sont représentés par des objets-valeurs.
+- Les statuts des randonnées et des inscriptions ainsi que les niveaux de difficulté des sentiers sont représentés par des énumérations.
+- La liste d'attente est gérée selon l'ordre chronologique des inscriptions, sans entité distincte.
+- La période d'ouverture annuelle d'un sentier est représentée par un objet-valeur `OpeningSeason`.
+- Le nombre de places occupées est calculé à partir des inscriptions confirmées.
 
 ## 4. Modèles du domaine
 
 ### 4.1 Gestion des randonnées
 
+```mermaid
+
+classDiagram
+    class Hike {
+        <<AggregateRoot>>
+        +String hikeId
+        +String organizerId
+        +String trailId
+        +String title
+        +String description
+        +Int capacity
+        +HikeStatus status
+        +cancel(cancelledBy, reason)
+        +close()
+        +reopen()
+        +checkRegistrationDeadline(currentTime) Boolean
+    }
+
+    class HikeSchedule {
+        <<ValueObject>>
+        +LocalDateTime startDateTime
+        +Int durationMinutes
+        +LocalDateTime registrationDeadline
+    }
+
+    class CancellationDetails {
+        <<ValueObject>>
+        +String cancelledBy
+        +String reason
+    }
+
+    class HikeStatus {
+        <<enumeration>>
+        OPEN
+        FULL
+        CLOSED
+        CANCELLED
+    }
+
+    Hike "1" o-- "1" HikeSchedule
+    Hike "1" o-- "0..1" CancellationDetails
+    Hike --> HikeStatus
+```
+
+
 ### 4.2 Gestion des inscriptions
+
+```mermaid
+
+classDiagram
+    class Registration {
+        <<AggregateRoot>>
+        +String registrationId
+        +String hikerId
+        +String hikeId
+        +LocalDateTime registeredAt
+        +RegistrationStatus status
+        +cancel()
+        +confirm()
+        +getStatus() RegistrationStatus
+    }
+
+    class RegistrationStatus {
+        <<enumeration>>
+        CONFIRMED
+        WAITLISTED
+        CANCELLED
+    }
+
+    Registration --> RegistrationStatus
+
+
+```
+
 
 ### 4.3 Gestion des randonneurs
 
@@ -106,6 +185,41 @@ classDiagram
 
 ### 4.4 Gestion des sentiers
 
+```mermaid
+
+classDiagram
+    class Trail {
+        <<AggregateRoot>>
+        +String trailId
+        +String name
+        +String startingPoint
+        +TrailDifficulty difficulty
+        +Boolean hikingAllowed
+        +isHikingAllowed() Boolean
+        +isOpenOn(date) Boolean
+    }
+
+    class OpeningSeason {
+        <<ValueObject>>
+        +MonthDay openingDate
+        +MonthDay closingDate
+        +contains(date) Boolean
+    }
+
+    class TrailDifficulty {
+        <<enumeration>>
+        BEGINNER
+        INTERMEDIATE
+        ADVANCED
+        EXPERT
+    }
+
+    Trail "1" o-- "1" OpeningSeason
+    Trail --> TrailDifficulty
+
+```
+
+
 ### 4.5 Communication et accès
 
 
@@ -149,15 +263,368 @@ classDiagram
 
 ### 5.1 CU-01 : Browse Hikes
 
+#### Niveau 1
+
+```mermaid
+
+sequenceDiagram
+    actor V as Visitor
+    participant UC as BrowseHikes
+    participant F as HikeManagementFacade
+
+    V->>UC: browseOpenHikes()
+    UC->>F: findOpenHikes()
+    F-->>UC: hikes
+    UC-->>V: List of HikeDto
+```
+#### Niveau 2
+
+```mermaid
+
+sequenceDiagram
+    participant F as HikeManagementFacade
+    participant R as HikeRepository
+
+    F->>R: findOpenHikes()
+    R-->>F: hikes
+
+    alt Open hikes exist
+        Note over F: Return open hikes
+    else No open hikes
+        Note over F: Return empty list
+    end
+
+```
+
+
 ### 5.2 CU-02 : Create Hike
+
+#### Niveau 1
+
+```mermaid
+
+sequenceDiagram
+    actor O as Organizer
+    participant UC as CreateHike
+    participant UF as HikerManagementFacade
+    participant TF as TrailManagementFacade
+    participant HF as HikeManagementFacade
+
+    O->>UC: createHike(request)
+    UC->>UF: findOrganizer(organizerId)
+    UF-->>UC: organizer
+    UC->>TF: findTrail(trailId)
+    TF-->>UC: trail
+    UC->>HF: createHike(request, organizer, trail)
+    HF-->>UC: hike
+    UC-->>O: HikeDto
+```
+
+#### Niveau 2
+
+```mermaid
+
+sequenceDiagram
+    participant F as HikeManagementFacade
+    participant HF as HikeFactory
+    participant H as Hike
+    participant R as HikeRepository
+    participant E as DomainEventPublisher
+
+    F->>F: validateRequest()
+    F->>F: validateOrganizerCertification()
+    F->>F: validateOrganizerLevel()
+    F->>F: validateTrailRestrictions()
+    F->>F: validateRegistrationDeadline()
+
+    alt Invalid information or constraints
+        Note over F: Reject creation
+    else Valid request
+        F->>HF: create(request)
+        HF->>H: initialize unique ID and OPEN status
+        HF-->>F: hike
+        F->>R: save(hike)
+        F->>E: publish(HikeCreated)
+        Note over F: Return created hike
+    end
+```
 
 ### 5.3 CU-03 : Cancel Hike
 
+#### Niveau 1
+
+```mermaid
+
+sequenceDiagram
+    actor O as Organizer or Administrator
+    participant UC as CancelHike
+    participant HF as HikeManagementFacade
+    participant RF as RegistrationFacade
+    participant CF as CommunicationFacade
+
+    O->>UC: cancelHike(request)
+    UC->>HF: cancelHike(request)
+
+    alt Cancellation rejected
+        HF-->>UC: error
+        UC-->>O: rejection
+    else Cancellation accepted
+        HF-->>UC: cancelledHike
+        UC->>RF: cancelAllRegistrations(hikeId)
+        RF-->>UC: cancelledRegistrations
+
+        loop Each affected registration
+            UC->>CF: notifyCancellation(hikerId, reason)
+            CF-->>UC: notificationResult
+        end
+
+        UC-->>O: cancellation completed
+    end
+```
+
+#### Niveau 2
+
+```mermaid
+
+sequenceDiagram
+    participant HF as HikeManagementFacade
+    participant HR as HikeRepository
+    participant H as Hike
+    participant RF as RegistrationFacade
+    participant RR as RegistrationRepository
+    participant R as Registration
+    participant E as DomainEventPublisher
+
+    HF->>HR: findById(hikeId)
+    HR-->>HF: hike
+    HF->>HF: validateAuthorizationAndReason()
+
+    alt Unauthorized, missing reason, started or cancelled
+        Note over HF: Reject cancellation
+    else Valid cancellation
+        HF->>H: cancel(cancelledBy, reason)
+        HF->>HR: save(hike)
+        HF->>E: publish(HikeCancelled)
+    end
+
+    Note over RF: Registration cancellation operation
+
+    RF->>RR: findActiveRegistrations(hikeId)
+    RR-->>RF: registrations
+
+    loop Each confirmed or waitlisted registration
+        RF->>R: cancel()
+        RF->>RR: save(registration)
+        RF->>E: publish(RegistrationCancelled)
+    end
+```
+
 ### 5.4 CU-04 : Close Hike
+
+#### Niveau 1
+
+```mermaid
+
+sequenceDiagram
+    actor S as System
+    participant UC as CloseHike
+    participant F as HikeManagementFacade
+
+    S->>UC: closeExpiredRegistrations(currentTime)
+    UC->>F: closeExpiredHikes(currentTime)
+    F-->>UC: numberOfClosedHikes
+    UC-->>S: Int
+```
+
+#### Niveau 2
+
+```mermaid
+
+sequenceDiagram
+    participant F as HikeManagementFacade
+    participant R as HikeRepository
+    participant H as Hike
+    participant E as DomainEventPublisher
+
+    F->>R: findActiveHikes()
+    R-->>F: hikes
+
+    loop Each hike
+        F->>H: checkRegistrationDeadline(currentTime)
+        H-->>F: deadlineReached
+
+        alt Deadline reached and hike not closed or cancelled
+            F->>H: close()
+            F->>R: save(hike)
+            F->>E: publish(HikeClosed)
+            F->>F: incrementClosedCount()
+        else Not eligible for closure
+            Note over F: Preserve current status
+        end
+    end
+
+    Note over F: Return number of closed hikes
+```
 
 ### 5.5 CU-05 : Sign Up for Hike
 
+#### Niveau 1
+
+```mermaid
+
+sequenceDiagram
+    actor H as Hiker
+    participant UC as SignUpForHike
+    participant HF as HikeManagementFacade
+    participant UF as HikerManagementFacade
+    participant RF as RegistrationFacade
+    participant CF as CommunicationFacade
+
+    H->>UC: signUp(request)
+    UC->>HF: findHike(hikeId)
+    HF-->>UC: hike
+    UC->>UF: findHiker(hikerId)
+    UF-->>UC: hiker
+    UC->>RF: register(hiker, hike)
+
+    alt Registration rejected
+        RF-->>UC: error
+        UC-->>H: rejection
+    else Registration accepted
+        RF-->>UC: registration
+
+        alt Confirmed registration
+            UC->>CF: sendConfirmation(registration)
+        else Waitlisted registration
+            UC->>CF: sendWaitingListPosition(registration)
+        end
+
+        UC-->>H: RegistrationDto
+    end
+```
+
+#### Niveau 2
+
+```mermaid
+
+sequenceDiagram
+    participant F as RegistrationFacade
+    participant R as RegistrationRepository
+    participant RF as RegistrationFactory
+    participant E as DomainEventPublisher
+
+    F->>R: findActiveRegistration(hikerId, hikeId)
+    R-->>F: existingRegistration
+    F->>F: validateMembership()
+    F->>F: validateSkillLevel()
+    F->>F: validateHikeStatusAndDeadline()
+
+    alt Ineligible hiker or duplicate registration
+        Note over F: Reject registration
+    else Eligible hiker
+        F->>R: countConfirmed(hikeId)
+        R-->>F: confirmedCount
+
+        alt Places available
+            F->>RF: createConfirmed(request)
+            RF-->>F: registration
+            F->>R: save(registration)
+            F->>E: publish(RegistrationConfirmed)
+        else Hike full
+            F->>RF: createWaitlisted(request)
+            RF-->>F: registration
+            F->>R: save(registration)
+            F->>R: findWaitingListPosition(registrationId)
+            R-->>F: position
+            F->>E: publish(RegistrationWaitlisted)
+        end
+
+        Note over F: Return registration result
+    end
+```
+
 ### 5.6 CU-06 : Cancel Sign-Up
+
+#### Niveau 1
+
+```mermaid
+
+sequenceDiagram
+    actor H as Hiker
+    participant UC as CancelSignUp
+    participant RF as RegistrationFacade
+    participant HF as HikeManagementFacade
+    participant CF as CommunicationFacade
+
+    H->>UC: cancelSignUp(request)
+    UC->>RF: findRegistration(registrationId)
+    RF-->>UC: registration
+    UC->>HF: findHike(hikeId)
+    HF-->>UC: hike
+    UC->>RF: cancelRegistration(request, hike)
+
+    alt Cancellation rejected
+        RF-->>UC: error
+        UC-->>H: rejection
+    else Cancellation accepted
+        RF-->>UC: cancellationResult
+
+        alt Waitlisted hiker promoted
+            UC->>CF: notifyPromotedHiker(hikerId)
+            CF-->>UC: notificationResult
+        else Confirmed place becomes available
+            UC->>HF: reopenHike(hikeId)
+            HF-->>UC: updatedHike
+        else Waitlisted registration cancelled
+            Note over UC: Confirmed count unchanged
+        end
+
+        UC-->>H: cancellation completed
+    end
+```
+
+#### Niveau 2
+
+```mermaid
+
+sequenceDiagram
+    participant F as RegistrationFacade
+    participant R as RegistrationRepository
+    participant RG as Registration
+    participant W as WaitlistedRegistration
+    participant E as DomainEventPublisher
+
+    F->>R: findById(registrationId)
+    R-->>F: registration
+    F->>F: validateOwnership()
+    F->>F: validateRegistrationDeadline()
+
+    alt Invalid, already cancelled or deadline reached
+        Note over F: Reject cancellation
+    else Valid cancellation
+        F->>RG: getStatus()
+        RG-->>F: previousStatus
+        F->>RG: cancel()
+        F->>R: save(registration)
+        F->>E: publish(RegistrationCancelled)
+
+        alt Previously confirmed
+            F->>R: findFirstWaitlisted(hikeId)
+            R-->>F: waitlistedRegistration
+
+            alt Waiting list not empty
+                F->>W: confirm()
+                F->>R: save(waitlistedRegistration)
+                F->>E: publish(RegistrationPromoted)
+                Note over F: Return promoted hiker
+            else Waiting list empty
+                Note over F: Return available place
+            end
+        else Previously waitlisted
+            Note over F: Confirmed count unchanged
+        end
+    end
+```
 
 ### 5.7 CU-07 : Register Hiker
 
