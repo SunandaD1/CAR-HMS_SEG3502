@@ -11,5 +11,8 @@ data class HikeDto(
     val registrationDeadline: LocalDateTime,
     val capacity: Int,
     val confirmedCount: Int,
-    val status: String
+    val status: String,
+        val difficulty: String = "",
+    val organizerId: String = "",
+    val matchesSkillLevel: Boolean = false
 )
