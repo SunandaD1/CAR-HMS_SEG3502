@@ -3,7 +3,14 @@ package CARS_HMS.classproject.steps
 import CARS_HMS.classproject.application.usecases.implementation.BrowseHikesImpl
 import CARS_HMS.classproject.application.dtos.queries.BrowseHikesRequest
 import CARS_HMS.classproject.application.dtos.responses.HikeDto
+
+import CARS_HMS.classproject.domain.hikemanagement.*
+import CARS_HMS.classproject.domain.registration.*
+import CARS_HMS.classproject.domain.trailmanagement.*
+
 import CARS_HMS.classproject.stubs.HikeRepositoryStub
+import CARS_HMS.classproject.stubs.RegistrationRepositoryStub
+import CARS_HMS.classproject.stubs.TrailRepositoryStub
 
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.When
@@ -11,10 +18,14 @@ import io.cucumber.java.en.Then
 
 import org.junit.jupiter.api.Assertions.*
 import java.time.LocalDateTime
+import java.time.MonthDay
 
 class BrowseHikesSteps {
 
     private val repository = HikeRepositoryStub()
+    private val registrationRepository = RegistrationRepositoryStub()
+    private val trailRepository = TrailRepositoryStub()
+
     private val useCase = BrowseHikesImpl(repository)
 
     private var results = emptyList<HikeDto>()
@@ -26,18 +37,56 @@ class BrowseHikesSteps {
         difficulty: String = "MODERATE",
         confirmedCount: Int = 2,
         days: Long = 10
-    ): HikeDto {
-        return HikeDto(
+    ): Hike {
+
+        val start = LocalDateTime.now().plusDays(days)
+
+        val trailDifficulty = when (difficulty) {
+            "EASY" -> TrailDifficulty.BEGINNER
+            "MODERATE" -> TrailDifficulty.INTERMEDIATE
+            "DIFFICULT" -> TrailDifficulty.ADVANCED
+            else -> TrailDifficulty.EXPERT
+        }
+
+        trailRepository.add(
+            Trail(
+                trailId = "trail-$id",
+                name = "Test trail $id",
+                startingPoint = "Ottawa",
+                difficulty = trailDifficulty,
+                hikingAllowed = true,
+                openingSeason = OpeningSeason(
+                    MonthDay.of(1, 1),
+                    MonthDay.of(12, 31)
+                )
+            )
+        )
+
+        repeat(confirmedCount) { i ->
+            registrationRepository.save(
+                Registration(
+                    registrationId = "$id-R$i",
+                    hikerId = "hiker-$i",
+                    hikeId = id,
+                    registeredAt = LocalDateTime.now(),
+                    status = RegistrationStatus.CONFIRMED
+                )
+            )
+        }
+
+        return Hike(
             hikeId = id,
-            title = "Test hike $id",
+            organizerId = "organizer-1",
             trailId = "trail-$id",
-            startDateTime = LocalDateTime.now().plusDays(days),
-            registrationDeadline = LocalDateTime.now().plusDays(days - 1),
+            title = "Test hike $id",
+            description = "Test hike description",
             capacity = 10,
-            confirmedCount = confirmedCount,
-            status = status,
-            difficulty = difficulty,
-            organizerId = "organizer-1"
+            schedule = HikeSchedule(
+                startDateTime = start,
+                durationMinutes = 120,
+                registrationDeadline = start.minusDays(1)
+            ),
+            status = HikeStatus.valueOf(status)
         )
     }
 
@@ -56,6 +105,7 @@ class BrowseHikesSteps {
     fun verifySortedHikes() {
         assertEquals(2, results.size)
         assertTrue(results.all { it.status == "OPEN" })
+
         assertEquals(
             listOf("H2", "H1"),
             results.map { it.hikeId }
@@ -77,7 +127,11 @@ class BrowseHikesSteps {
     @Given("a hike is full and its registration deadline has not passed")
     fun fullHikeExists() {
         repository.add(
-            sampleHike("H1", "FULL", confirmedCount = 10)
+            sampleHike(
+                "H1",
+                "FULL",
+                confirmedCount = 10
+            )
         )
     }
 
@@ -106,9 +160,17 @@ class BrowseHikesSteps {
 
     @Given("there are open hikes on several trails, dates and difficulties")
     fun differentHikesExist() {
-        repository.add(sampleHike("H1", difficulty = "EASY"))
-        repository.add(sampleHike("H2", difficulty = "MODERATE", days = 12))
-        repository.add(sampleHike("H3", difficulty = "DIFFICULT", days = 15))
+        repository.add(
+            sampleHike("H1", difficulty = "EASY")
+        )
+
+        repository.add(
+            sampleHike("H2", difficulty = "MODERATE", days = 12)
+        )
+
+        repository.add(
+            sampleHike("H3", difficulty = "DIFFICULT", days = 15)
+        )
     }
 
     @When("a visitor searches by difficulty {string}")
@@ -136,8 +198,7 @@ class BrowseHikesSteps {
             sampleHike("H2", difficulty = "DIFFICULT")
         )
 
-        // A hiker repository stub will supply the
-        // actual skill level when integrated.
+        // Connect the hiker repository once available.
     }
 
     @When("the hiker browses available hikes")
@@ -154,6 +215,7 @@ class BrowseHikesSteps {
                 it.hikeId == "H1" && it.matchesSkillLevel
             }
         )
+
         assertFalse(
             results.any {
                 it.hikeId == "H2" && it.matchesSkillLevel
@@ -164,6 +226,8 @@ class BrowseHikesSteps {
     @Given("there are no open hikes")
     fun noOpenHikes() {
         repository.clear()
+        registrationRepository.clear()
+        trailRepository.clear()
     }
 
     @Then("the system displays an empty list")

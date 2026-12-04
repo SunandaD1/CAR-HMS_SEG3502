@@ -1,18 +1,26 @@
 package CARS_HMS.classproject.stubs
 
-import CARS_HMS.classproject.domain.hikemanagement.HikeRepository
-import CARS_HMS.classproject.application.dtos.responses.HikeDto
+import CARS_HMS.classproject.domain.hikemanagement.*
 
 class HikeRepositoryStub : HikeRepository {
 
-    private val hikes = mutableListOf<HikeDto>()
+    private val hikes = mutableListOf<Hike>()
 
-    override fun findAll(): List<HikeDto> {
+    override fun findAll(): List<Hike> {
         return hikes.toList()
     }
 
-    fun add(hike: HikeDto) {
+    override fun findById(hikeId: String): Hike? {
+        return hikes.find { it.hikeId == hikeId }
+    }
+
+    override fun save(hike: Hike) {
+        hikes.removeAll { it.hikeId == hike.hikeId }
         hikes.add(hike)
+    }
+
+    fun add(hike: Hike) {
+        save(hike)
     }
 
     fun clear() {
