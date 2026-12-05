@@ -1,5 +1,9 @@
 package CARS_HMS.classproject.steps
 
+import CARS_HMS.classproject.stubs.HikerRepositoryStub
+import CARS_HMS.classproject.stubs.TestHikers
+import CARS_HMS.classproject.domain.hikermanagement.SkillLevel
+
 import CARS_HMS.classproject.application.usecases.implementation.BrowseHikesImpl
 import CARS_HMS.classproject.application.dtos.queries.BrowseHikesRequest
 import CARS_HMS.classproject.application.dtos.responses.HikeDto
@@ -25,9 +29,14 @@ class BrowseHikesSteps {
     private val repository = HikeRepositoryStub()
     private val registrationRepository = RegistrationRepositoryStub()
     private val trailRepository = TrailRepositoryStub()
+    private val hikerRepository = HikerRepositoryStub()
 
-    private val useCase = BrowseHikesImpl(repository)
-
+    private val useCase = BrowseHikesImpl(
+        repository,
+        registrationRepository,
+        trailRepository,
+        hikerRepository
+    )
     private var results = emptyList<HikeDto>()
     private var requesterId: String? = null
 
@@ -188,7 +197,22 @@ class BrowseHikesSteps {
 
     @Given("an authenticated hiker with skill level {string}")
     fun authenticatedHiker(skillLevel: String) {
+
         requesterId = "hiker-1"
+
+        val level = when (skillLevel.uppercase()) {
+            "EASY", "BEGINNER" -> SkillLevel.BEGINNER
+            "MODERATE", "INTERMEDIATE" -> SkillLevel.INTERMEDIATE
+            "DIFFICULT", "ADVANCED" -> SkillLevel.ADVANCED
+            else -> SkillLevel.EXPERT
+        }
+
+        hikerRepository.save(
+            TestHikers.create(
+                id = "hiker-1",
+                skill = level
+            )
+        )
 
         repository.add(
             sampleHike("H1", difficulty = "MODERATE")
@@ -197,8 +221,6 @@ class BrowseHikesSteps {
         repository.add(
             sampleHike("H2", difficulty = "DIFFICULT")
         )
-
-        // Connect the hiker repository once available.
     }
 
     @When("the hiker browses available hikes")
