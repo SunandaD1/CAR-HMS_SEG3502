@@ -15,6 +15,7 @@ class TrailRepositoryStub : TrailRepository {
     }
 
     fun add(trail: Trail) {
+        trails.removeAll { it.trailId == trail.trailId }
         trails.add(trail)
     }
 

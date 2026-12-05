@@ -42,4 +42,9 @@ class Hike(
     fun checkRegistrationDeadline(currentTime: LocalDateTime): Boolean {
         return !currentTime.isBefore(schedule.registrationDeadline)
     }
+    
+    fun markFull() {
+    check(status == HikeStatus.OPEN)
+    status = HikeStatus.FULL
+    }
 }
