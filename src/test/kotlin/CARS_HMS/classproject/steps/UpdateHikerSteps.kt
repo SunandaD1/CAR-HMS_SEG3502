@@ -14,7 +14,17 @@ import java.time.LocalDate
 class UpdateHikerSteps {
 
     private val repository = HikerRepositoryStub()
-    private val useCase = UpdateHikerImpl(repository)
+    private val eventPublisher = DomainEventPublisherStub()
+
+    private val facade = HikerManagementFacade(
+        repository,
+        InvitationCodeRepositoryStub(),
+        HikerFactoryStub(),
+        eventPublisher,
+        { it == "ADMIN1" }
+    )
+
+    private val useCase = UpdateHikerImpl(facade)
 
     private val hiker = Hiker(
         hikerId = "H1",
@@ -264,4 +274,5 @@ class UpdateHikerSteps {
         assertNull(result)
     }
 }
+
 

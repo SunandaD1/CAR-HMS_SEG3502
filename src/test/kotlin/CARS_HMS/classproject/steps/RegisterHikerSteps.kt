@@ -16,7 +16,17 @@ class RegisterHikerSteps {
     private val repository = HikerRepositoryStub()
     private val invitations = InvitationCodeRepositoryStub()
     private val factory = HikerFactoryStub()
-    private val useCase = RegisterHikerImpl(repository, invitations, factory)
+    private val eventPublisher = DomainEventPublisherStub()
+
+    private val facade = HikerManagementFacade(
+        repository,
+        invitations,
+        factory,
+        eventPublisher,
+        { false }
+    )
+
+    private val useCase = RegisterHikerImpl(facade)
 
     private var request = RegisterHikerRequest(
         invitationCode = "VALID",
@@ -159,4 +169,5 @@ class RegisterHikerSteps {
     }
 
 }
+
 
