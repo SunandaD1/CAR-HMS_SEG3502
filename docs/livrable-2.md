@@ -830,7 +830,9 @@ sequenceDiagram
 
 ## 6. Déclaration d'utilisation de l'IA générative
 
-À compléter selon l'utilisation réelle des outils et les vérifications effectuées.
+ChatGPT a été utilisé pour faciliter l'écriture de la logique du code Kotlin, la préparation des tests Cucumber ainsi que l'identification et la correction des erreurs. L'outil a également été utilisé pour faciliter la configuration du workflow GitHub Actions dans le cadre du bonus d'intégration continue.
+
+Les résultats obtenus ont été vérifiés par les membres de l'équipe à l'aide de la compilation du projet et de l'exécution des tests. Les 59 tests ont réussi localement, et l'exécution finale du workflow GitHub Actions a également été couronnée de succès.
 
 ## 7. Intégration continue
 
@@ -869,9 +871,19 @@ cas d'utilisation n'est pas encore implémentée.
 Aucune erreur de compilation ni de définition des
 étapes Cucumber n'est signalée.
 
-### Exécution finale (après implémentation)
+### Exécution finale (après implémentation, phase GREEN)
 
-À compléter après l'implémentation des cas d'utilisation.
+- Branche : livrable2
+- Commit : e163037
+- Résultat : Succès
+- Nombre de tests : 59
+- Tests réussis : 59
+- Tests échoués : 0
+- Lien vers l'exécution : [Exécution GREEN](https://github.com/SunandaD1/CAR-HMS_SEG3502/actions/runs/47554331057)
+
+Après l'implémentation des neuf cas d'utilisation, le workflow a été exécuté de nouveau avec succès. Les 58 scénarios Cucumber ainsi que le test Spring Boot réussissent lors de l'exécution locale, pour un total de 59 tests réussis, sans échec ni test ignoré.
+
+Les exécutions RED et GREEN démontrent la progression des tests avant et après l'implémentation des cas d'utilisation.
 
 ## 8. Références
 
