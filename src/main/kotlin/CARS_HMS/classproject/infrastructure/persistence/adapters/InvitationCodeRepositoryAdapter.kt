@@ -11,7 +11,7 @@ class InvitationCodeRepositoryAdapter(
 ) : InvitationCodeRepository {
 
     override fun findByCode(code: String): InvitationCode? {
-        return repository.findById(code)
+        return java.util.Optional.ofNullable(repository.findForRegistration(code))
             .map { InvitationCode(it.code, it.used) }
             .orElse(null)
     }
@@ -25,3 +25,4 @@ class InvitationCodeRepositoryAdapter(
         )
     }
 }
+
