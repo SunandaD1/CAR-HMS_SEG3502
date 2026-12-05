@@ -22,10 +22,13 @@ class CancelSignUpSteps {
     private val notificationService =
         PromotionNotificationServiceStub()
 
+    private val eventPublisher = DomainEventPublisherStub()
+
     private val useCase = CancelSignUpImpl(
         hikeRepository,
         registrationRepository,
-        notificationService
+        notificationService,
+        eventPublisher
     )
 
     private val now = LocalDateTime.now()

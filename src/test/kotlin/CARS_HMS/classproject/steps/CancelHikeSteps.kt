@@ -20,10 +20,13 @@ class CancelHikeSteps {
     private val notificationService =
         CancellationNotificationServiceStub()
 
+    private val eventPublisher = DomainEventPublisherStub()
+
     private val useCase = CancelHikeImpl(
         repository,
         registrationRepository,
-        notificationService
+        notificationService,
+        eventPublisher
     )
 
     private val now = LocalDateTime.now()

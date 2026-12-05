@@ -15,7 +15,17 @@ class Hike(
     var cancellationDetails: CancellationDetails? = null
 
     fun cancel(cancelledBy: String, reason: String) {
-        TODO()
+        require(cancelledBy.isNotBlank())
+        require(reason.isNotBlank())
+        check(status != HikeStatus.CANCELLED)
+        check(schedule.startDateTime.isAfter(LocalDateTime.now()))
+
+        cancellationDetails = CancellationDetails(
+            cancelledBy,
+            reason
+        )
+
+        status = HikeStatus.CANCELLED
     }
 
     fun close() {
@@ -25,7 +35,8 @@ class Hike(
     }
 
     fun reopen() {
-        TODO()
+        check(status == HikeStatus.FULL)
+        status = HikeStatus.OPEN
     }
 
     fun checkRegistrationDeadline(currentTime: LocalDateTime): Boolean {

@@ -10,10 +10,12 @@ class Registration(
     var status: RegistrationStatus
 ) {
     fun cancel() {
-        TODO()
+        check(status != RegistrationStatus.CANCELLED)
+        status = RegistrationStatus.CANCELLED
     }
 
     fun confirm() {
-        TODO()
+        check(status == RegistrationStatus.WAITLISTED)
+        status = RegistrationStatus.CONFIRMED
     }
 }
