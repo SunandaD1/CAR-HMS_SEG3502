@@ -156,7 +156,6 @@ class CloseHikeSteps {
         )
     }
 
-    @Given("the hike has waitlisted registrations")
     fun waitlistedRegistrations() {
         registrationRepository.save(
             Registration(

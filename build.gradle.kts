@@ -31,6 +31,7 @@ dependencies {
 	testImplementation("io.cucumber:cucumber-java")
 	testImplementation("io.cucumber:cucumber-junit-platform-engine")
 	testImplementation("org.junit.platform:junit-platform-suite")
+	testImplementation("io.cucumber:cucumber-picocontainer")
 }
 
 kotlin {
@@ -40,5 +41,5 @@ kotlin {
 }
 
 tasks.withType<Test> {
-	useJUnitPlatform()
+    useJUnitPlatform()
 }
