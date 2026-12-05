@@ -110,6 +110,10 @@ class RegisterHikerSteps {
         } catch (e: Exception) {
             failure = e
         }
+
+        RegistrationRejectionSteps.recordRejection(
+            failure != null && result == null
+        )
     }
 
     @When("the visitor submits the registration without an emergency contact")
@@ -154,10 +158,5 @@ class RegisterHikerSteps {
         )
     }
 
-    @Then("the registration is rejected")
-    fun registrationRejected() {
-        assertNotNull(failure)
-        assertNull(result)
-    }
 }
 

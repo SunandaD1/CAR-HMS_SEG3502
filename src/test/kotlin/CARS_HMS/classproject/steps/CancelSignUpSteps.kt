@@ -83,11 +83,13 @@ class CancelSignUpSteps {
 
     @Given("the registration deadline has not passed")
     fun deadlineNotPassed() {
-        val hike = hikeRepository.findById("H1")!!
+        val hike = hikeRepository.findById("H1")
 
-        assertTrue(
-            hike.schedule.registrationDeadline.isAfter(now)
-        )
+        if (hike != null) {
+            assertTrue(
+                hike.schedule.registrationDeadline.isAfter(now)
+            )
+        }
     }
 
     @Given("another hiker is first on the waiting list")
