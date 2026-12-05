@@ -19,7 +19,9 @@ class Hike(
     }
 
     fun close() {
-        TODO()
+        if (status == HikeStatus.OPEN || status == HikeStatus.FULL) {
+            status = HikeStatus.CLOSED
+        }
     }
 
     fun reopen() {
@@ -27,6 +29,6 @@ class Hike(
     }
 
     fun checkRegistrationDeadline(currentTime: LocalDateTime): Boolean {
-        TODO()
+        return !currentTime.isBefore(schedule.registrationDeadline)
     }
 }

@@ -6,6 +6,7 @@ import CARS_HMS.classproject.domain.hikemanagement.*
 import CARS_HMS.classproject.domain.registration.*
 import CARS_HMS.classproject.stubs.HikeRepositoryStub
 import CARS_HMS.classproject.stubs.RegistrationRepositoryStub
+import CARS_HMS.classproject.stubs.DomainEventPublisherStub
 
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.When
@@ -19,8 +20,12 @@ class CloseHikeSteps {
     private val repository = HikeRepositoryStub()
     private val registrationRepository = RegistrationRepositoryStub()
 
-    private val useCase = CloseHikeImpl(repository)
+    private val eventPublisher = DomainEventPublisherStub()
 
+    private val useCase = CloseHikeImpl(
+        repository,
+        eventPublisher
+    )
     private val now = LocalDateTime.now()
 
     private fun createHike(
@@ -69,6 +74,12 @@ class CloseHikeSteps {
         assertEquals(
             HikeStatus.CLOSED,
             repository.findById("H1")!!.status
+        )
+
+        assertTrue(
+            eventPublisher.events.any {
+                it is HikeClosed && it.hikeId == "H1"
+            }
         )
     }
 
