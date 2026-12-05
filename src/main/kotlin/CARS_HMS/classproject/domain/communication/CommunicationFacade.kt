@@ -15,7 +15,11 @@ class CommunicationFacade(
         startingPoint: String,
         date: LocalDate
     ): WeatherForecast? {
-        TODO("Get weather forecast")
+        return try {
+            weatherService.getForecast(startingPoint, date)
+        } catch (e: Exception) {
+            null
+        }
     }
 
     fun sendReminder(
@@ -24,7 +28,32 @@ class CommunicationFacade(
         trail: Trail,
         forecast: WeatherForecast?
     ): Boolean {
-        TODO("Send hike reminder")
+
+        val warning = if (forecast?.hasWeatherWarning() == true) {
+            "Rain or snow is expected at the starting point."
+        } else {
+            null
+        }
+
+        val message = ReminderMessage(
+            recipientEmail = hiker.email,
+            date = hike.schedule.startDateTime.toLocalDate(),
+            startTime = hike.schedule.startDateTime.toLocalTime(),
+            trailName = trail.name,
+            startingPoint = trail.startingPoint,
+            weatherWarning = warning
+        )
+
+        val sent = try {
+            emailService.send(message)
+        } catch (e: Exception) {
+            false
+        }
+
+        if (!sent) {
+            logger.logFailure(hiker.email)
+        }
+
+        return sent
     }
 }
-
