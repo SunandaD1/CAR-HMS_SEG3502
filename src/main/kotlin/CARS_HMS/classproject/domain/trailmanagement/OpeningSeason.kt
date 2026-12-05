@@ -8,6 +8,12 @@ data class OpeningSeason(
     val closingDate: MonthDay
 ) {
     fun contains(date: LocalDate): Boolean {
-        TODO()
+        val day = MonthDay.from(date)
+
+        return if (openingDate <= closingDate) {
+            day >= openingDate && day <= closingDate
+        } else {
+            day >= openingDate || day <= closingDate
+        }
     }
 }
