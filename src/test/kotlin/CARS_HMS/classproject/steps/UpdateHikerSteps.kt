@@ -57,7 +57,7 @@ class UpdateHikerSteps {
 
     private fun updateProfile(request: UpdateHikerProfileRequest) {
         try {
-            result = useCase.updateHikerProfile(request)
+            result = useCase.updateHikerProfile(request.copy(actorId = actorId))
         } catch (e: Exception) {
             failure = e
         }
@@ -94,7 +94,7 @@ class UpdateHikerSteps {
 
     @When("the hiker attempts to change the email address")
     fun changeEmail() {
-        TODO("Test email rejection at the application boundary")
+        updateProfile(UpdateHikerProfileRequest(hikerId = actorId, email = "new@example.com"))
     }
 
     @When("the hiker attempts to update a different hiker")
@@ -257,4 +257,5 @@ class UpdateHikerSteps {
         assertNull(result)
     }
 }
+
 
