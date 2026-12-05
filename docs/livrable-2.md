@@ -848,6 +848,27 @@ Une première exécution manuelle du workflow GitHub Actions a été réalisée 
 
 Les six scénarios du CU01 échouent avec une erreur NotImplementedError, puisque la logique métier n'est pas encore implémentée. Les autres scénarios échouent en raison de définitions d'étapes Cucumber manquantes.
 
+### Deuxième exécution (phase RED)
+
+Une deuxième exécution manuelle du workflow GitHub Actions
+a été réalisée après avoir complété les définitions des
+étapes Cucumber et corrigé les conflits, mais avant
+l'implémentation de la logique métier.
+
+- Branche : livrable2
+- Commit : 5bc11b6
+- Résultat : Échec attendu
+- Nombre de tests : 59
+- Tests réussis : 1
+- Tests échoués : 58
+- Lien vers l'exécution : [Exécution RED](https://github.com/SunandaD1/CAR-HMS_SEG3502/actions/runs/47482131676/job/145555288302#step:5:226)
+
+Les 58 scénarios Cucumber échouent avec une erreur
+`NotImplementedError`, puisque la logique métier des
+cas d'utilisation n'est pas encore implémentée.
+Aucune erreur de compilation ni de définition des
+étapes Cucumber n'est signalée.
+
 ### Exécution finale (après implémentation)
 
 À compléter après l'implémentation des cas d'utilisation.

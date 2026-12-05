@@ -123,7 +123,6 @@ class SendHikeReminderSteps {
         weather.forecast = null
     }
 
-    @Given("the hike has waitlisted registrations")
     fun waitlistedRegistrations() {
         confirmedRegistrations()
         addHiker("waiting@example.com", RegistrationStatus.WAITLISTED)

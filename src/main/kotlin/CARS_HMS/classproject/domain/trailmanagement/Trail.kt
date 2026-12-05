@@ -11,6 +11,6 @@ class Trail(
     val openingSeason: OpeningSeason
 ) {
     fun isOpenOn(date: LocalDate): Boolean {
-        TODO()
+        return openingSeason.contains(date)
     }
 }
