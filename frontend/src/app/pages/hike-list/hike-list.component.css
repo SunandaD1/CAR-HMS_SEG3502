@@ -1,0 +1,124 @@
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+h1 {
+  color: #244b38;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #66756c;
+  margin-bottom: 30px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px;
+  background: #f0f5f1;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #ccd5ce;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  padding: 11px 18px;
+  background: #35664a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #244b38;
+}
+
+.secondary {
+  background: #68766e;
+}
+
+.hike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.hike-card {
+  padding: 22px;
+  border: 1px solid #dce5de;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 8px #0000000d;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header h2 {
+  font-size: 20px;
+  color: #244b38;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 15px;
+  background: #eeeeee;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.open {
+  background: #d9f4df;
+  color: #246c38;
+}
+
+.full {
+  background: #fff0cc;
+  color: #946200;
+}
+
+.closed {
+  background: #e4e4e4;
+  color: #555555;
+}
+
+.cancelled {
+  background: #fce0e0;
+  color: #a52a2a;
+}
+
+.match {
+  color: #287846;
+  font-weight: bold;
+}
+
+.error {
+  color: #b42318;
+}

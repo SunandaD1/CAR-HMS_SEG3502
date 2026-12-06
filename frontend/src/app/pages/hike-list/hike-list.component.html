@@ -1,1 +1,110 @@
-<p>hike-list works!</p>
+<div class="container">
+
+  <h1>Randonnées disponibles</h1>
+
+  <p class="subtitle">
+    Découvrez les prochaines randonnées du Cairn.
+  </p>
+
+  <form class="filters" (ngSubmit)="loadHikes()">
+
+    <div class="field">
+      <label>Nom du sentier</label>
+      <input
+        type="text"
+        name="trailName"
+        [(ngModel)]="filters.trailName"
+        placeholder="Rechercher un sentier">
+    </div>
+
+    <div class="field">
+      <label>Date</label>
+      <input
+        type="date"
+        name="date"
+        [(ngModel)]="filters.date">
+    </div>
+
+    <div class="field">
+      <label>Difficulté</label>
+      <select
+        name="difficulty"
+        [(ngModel)]="filters.difficulty">
+
+        <option value="">Toutes</option>
+        <option value="BEGINNER">Débutant</option>
+        <option value="INTERMEDIATE">Intermédiaire</option>
+        <option value="ADVANCED">Avancé</option>
+
+      </select>
+    </div>
+
+    <button type="submit">Rechercher</button>
+
+    <button
+      type="button"
+      class="secondary"
+      (click)="resetFilters()">
+      Réinitialiser
+    </button>
+
+  </form>
+
+  <p *ngIf="loading">
+    Chargement des randonnées...
+  </p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="!loading && !errorMessage && hikes.length === 0">
+    Aucune randonnée disponible.
+  </p>
+
+  <div class="hike-grid">
+
+    <article class="hike-card" *ngFor="let hike of hikes">
+
+      <div class="card-header">
+        <h2>{{ hike.title }}</h2>
+
+        <span
+          class="status"
+          [ngClass]="hike.status.toLowerCase()">
+          {{ hike.status }}
+        </span>
+      </div>
+
+      <p>
+        <strong>Sentier :</strong> {{ hike.trailId }}
+      </p>
+
+      <p>
+        <strong>Difficulté :</strong> {{ hike.difficulty }}
+      </p>
+
+      <p>
+        <strong>Départ :</strong>
+        {{ hike.startDateTime | date:'dd/MM/yyyy HH:mm' }}
+      </p>
+
+      <p>
+        <strong>Date limite d'inscription :</strong>
+        {{ hike.registrationDeadline | date:'dd/MM/yyyy HH:mm' }}
+      </p>
+
+      <p>
+        <strong>Places disponibles :</strong>
+        {{ availableSpots(hike) }} / {{ hike.capacity }}
+      </p>
+
+      <p class="match" *ngIf="hike.matchesSkillLevel">
+        Compatible avec votre niveau
+      </p>
+
+    </article>
+
+  </div>
+
+</div>

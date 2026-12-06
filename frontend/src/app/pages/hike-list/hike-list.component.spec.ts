@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { HikeListComponent } from './hike-list.component';
 
@@ -8,9 +10,12 @@ describe('HikeListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HikeListComponent]
-    })
-    .compileComponents();
+      imports: [HikeListComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HikeListComponent);
     component = fixture.componentInstance;
