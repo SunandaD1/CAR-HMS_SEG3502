@@ -27,4 +27,12 @@ export class RegistrationService {
       `/api/registrations/${registrationId}`
     );
   }
+
+  getMyRegistrations(): Observable<Registration[]> {
+
+    return this.http.get<Registration[]>(
+      '/api/registrations/me'
+    );
+  }
+
 }

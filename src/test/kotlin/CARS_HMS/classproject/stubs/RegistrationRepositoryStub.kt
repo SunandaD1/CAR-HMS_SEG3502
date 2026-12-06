@@ -51,4 +51,12 @@ class RegistrationRepositoryStub : RegistrationRepository {
     fun clear() {
         registrations.clear()
     }
+    
+    override fun findByHikerId(
+        hikerId: String
+    ): List<Registration> {
+        return registrations.filter {
+            it.hikerId == hikerId
+        }
+    }
 }

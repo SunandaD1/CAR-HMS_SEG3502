@@ -12,8 +12,21 @@ import org.springframework.web.bind.annotation.*
 class RegistrationController(
     private val signUpForHike: SignUpForHike,
     private val cancelSignUp: CancelSignUp,
+    private val listMyRegistrations: ListMyRegistrations,
     private val identityService: AuthenticatedIdentityService
 ) {
+
+    // Retrieve current user's registrations
+    @GetMapping("/registrations/me")
+    fun myRegistrations(
+        authentication: Authentication
+    ): List<RegistrationDto> {
+
+        val hikerId =
+            identityService.getUserId(authentication)
+
+        return listMyRegistrations.listRegistrations(hikerId)
+    }
 
     // CU05 - Sign Up for Hike
     @PostMapping("/hikes/{hikeId}/registrations")

@@ -50,4 +50,14 @@ class RegistrationConfiguration {
             eventPublisher
         )
     }
+
+    @Bean
+    fun listMyRegistrations(
+        registrationRepository: RegistrationRepository
+    ): ListMyRegistrations {
+
+        return ListMyRegistrationsImpl(
+            registrationRepository
+        )
+    }
 }

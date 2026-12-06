@@ -16,4 +16,7 @@ interface RegistrationRepository {
     fun findFirstWaitlisted(hikeId: String): Registration?
 
     fun save(registration: Registration)
+    
+    fun findByHikerId(hikerId: String): List<Registration>
+    
 }

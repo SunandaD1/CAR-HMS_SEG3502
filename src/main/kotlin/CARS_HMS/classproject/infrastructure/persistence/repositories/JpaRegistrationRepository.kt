@@ -25,4 +25,6 @@ interface JpaRegistrationRepository :
         hikeId: String,
         status: String
     ): RegistrationEntity?
+        
+    fun findByHikerId(hikerId: String): List<RegistrationEntity>
 }

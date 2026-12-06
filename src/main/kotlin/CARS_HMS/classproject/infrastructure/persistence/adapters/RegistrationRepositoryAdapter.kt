@@ -81,4 +81,11 @@ class RegistrationRepositoryAdapter(
             status = registration.status.name
         )
     }
+    
+    override fun findByHikerId(
+        hikerId: String
+    ): List<Registration> {
+        return repository.findByHikerId(hikerId)
+            .map { toDomain(it) }
+    }
 }
