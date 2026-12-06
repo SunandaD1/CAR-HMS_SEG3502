@@ -1,1 +1,137 @@
-<p>create-hike works!</p>
+<div class="container">
+
+  <a routerLink="/hikes" class="back-link">
+    ← Retour aux randonnées
+  </a>
+
+  <h1>Créer une randonnée</h1>
+
+  <p class="subtitle">
+    Planifiez une nouvelle randonnée pour les membres du Cairn.
+  </p>
+
+  <form
+    #hikeForm="ngForm"
+    (ngSubmit)="createHike()">
+
+    <div class="field">
+      <label for="title">Titre de la randonnée</label>
+      <input
+        id="title"
+        name="title"
+        type="text"
+        [(ngModel)]="request.title"
+        placeholder="Ex. Randonnée en forêt"
+        required>
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="request.description"
+        rows="4"
+        required>
+      </textarea>
+    </div>
+
+    <div class="field">
+      <label for="trail">Sentier</label>
+      <select
+        id="trail"
+        name="trailId"
+        [(ngModel)]="request.trailId"
+        required>
+
+        <option value="" disabled>
+          Sélectionner un sentier
+        </option>
+
+        <option
+          *ngFor="let trail of trails"
+          [value]="trail.trailId">
+
+          {{ trail.name }} — {{ trail.difficulty }}
+
+        </option>
+
+      </select>
+    </div>
+
+    <div class="form-row">
+
+      <div class="field">
+        <label for="start">Date et heure de départ</label>
+        <input
+          id="start"
+          name="startDateTime"
+          type="datetime-local"
+          [(ngModel)]="request.startDateTime"
+          required>
+      </div>
+
+      <div class="field">
+        <label for="duration">Durée (minutes)</label>
+        <input
+          id="duration"
+          name="durationMinutes"
+          type="number"
+          min="1"
+          [(ngModel)]="request.durationMinutes"
+          required>
+      </div>
+
+    </div>
+
+    <div class="form-row">
+
+      <div class="field">
+        <label for="deadline">
+          Date limite d'inscription
+        </label>
+
+        <input
+          id="deadline"
+          name="registrationDeadline"
+          type="datetime-local"
+          [(ngModel)]="request.registrationDeadline"
+          required>
+      </div>
+
+      <div class="field">
+        <label for="capacity">Nombre maximal de participants</label>
+        <input
+          id="capacity"
+          name="capacity"
+          type="number"
+          min="1"
+          [(ngModel)]="request.capacity"
+          required>
+      </div>
+
+    </div>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div class="actions">
+
+      <button
+        type="submit"
+        [disabled]="hikeForm.invalid || loading">
+
+        {{ loading ? 'Création...' : 'Créer la randonnée' }}
+
+      </button>
+
+      <a routerLink="/hikes" class="cancel">
+        Annuler
+      </a>
+
+    </div>
+
+  </form>
+
+</div>
