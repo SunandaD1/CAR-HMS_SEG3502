@@ -189,3 +189,37 @@ button:disabled {
 .modal-actions button {
   margin-top: 0;
 }
+
+.registration-button {
+  background: #35664a;
+  color: white;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.registration-button:hover {
+  background: #244b38;
+}
+
+.registration-info {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #dce5de;
+}
+
+.registration-status {
+  background: #d9f4df;
+  color: #246c38;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.registration-status.waitlisted {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.registration-info .danger-button {
+  width: 100%;
+}

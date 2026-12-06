@@ -116,6 +116,45 @@
 
       </button>
 
+    <!-- CU05 - Sign Up -->
+
+    <button
+    *ngIf="canSignUp(hike)"
+    class="registration-button"
+    [disabled]="registrationLoading"
+    (click)="signUp(hike)">
+
+    {{ hike.status === 'FULL'
+        ? "Rejoindre la liste d'attente"
+        : "S'inscrire" }}
+
+    </button>
+
+    <!-- CU06 - Cancel Sign-Up -->
+
+    <div
+    class="registration-info"
+    *ngIf="isHiker && getRegistration(hike.hikeId) as registration">
+
+    <p
+        class="registration-status"
+        [class.waitlisted]="registration.status === 'WAITLISTED'">
+
+        {{ registrationStatusLabel(registration.status) }}
+
+    </p>
+
+    <button
+        class="danger-button"
+        [disabled]="registrationLoading"
+        (click)="cancelRegistration(registration)">
+
+        Annuler mon inscription
+
+    </button>
+
+    </div>
+
     </article>
 
   </div>

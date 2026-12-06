@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 
 import { Hike, BrowseHikesRequest } from '../../models/hike.model';
 import { HikeService } from '../../services/hike.service';
+import { Registration } from '../../models/registration.model';
+import { RegistrationService } from '../../services/registration.service';
 
 @Component({
   selector: 'app-hike-list',
@@ -15,6 +17,11 @@ import { HikeService } from '../../services/hike.service';
 export class HikeListComponent implements OnInit {
 
   hikes: Hike[] = [];
+
+  // CU05 and CU06
+  registrations: Registration[] = [];
+  isHiker = false;
+  registrationLoading = false;
 
   filters: BrowseHikesRequest = {
     trailName: '',
@@ -34,10 +41,15 @@ export class HikeListComponent implements OnInit {
   isOrganizer = false;
   currentUserId = '';
 
-  constructor(private hikeService: HikeService) {}
+  constructor(
+    private hikeService: HikeService,
+    private registrationService: RegistrationService
+  ) {}
 
   ngOnInit(): void {
     this.loadHikes();
+    this.loadRegistrations();
+
   }
 
   loadHikes(): void {
@@ -139,4 +151,129 @@ export class HikeListComponent implements OnInit {
         return status;
     }
   }
+
+  // Retrieve current user's registrations
+  loadRegistrations(): void {
+    if (!this.isHiker) {
+      this.registrations = [];
+      return;
+    }
+
+    this.registrationService.getMyRegistrations().subscribe({
+      next: (registrations) => {
+        this.registrations = registrations;
+      },
+      error: () => {
+        this.errorMessage =
+          'Impossible de charger vos inscriptions.';
+      }
+    });
+  }
+
+  getRegistration(hikeId: string): Registration | undefined {
+    return this.registrations.find(
+      registration =>
+        registration.hikeId === hikeId &&
+        registration.status !== 'CANCELLED'
+    );
+  }
+
+  // CU05 - Sign Up for Hike
+  canSignUp(hike: Hike): boolean {
+    return this.isHiker &&
+      (hike.status === 'OPEN' || hike.status === 'FULL') &&
+      !this.getRegistration(hike.hikeId);
+  }
+
+  signUp(hike: Hike): void {
+    if (!this.canSignUp(hike) || this.registrationLoading) {
+      return;
+    }
+
+    this.registrationLoading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.registrationService.signUp(hike.hikeId).subscribe({
+      next: (registration) => {
+        this.registrationLoading = false;
+        this.registrations.push(registration);
+
+        if (registration.status === 'WAITLISTED') {
+          this.successMessage =
+            "Vous avez été ajouté à la liste d'attente.";
+        } else {
+          this.successMessage =
+            'Votre inscription est confirmée.';
+        }
+
+        this.loadHikes();
+        this.loadRegistrations();
+      },
+      error: (error) => {
+        this.registrationLoading = false;
+        this.errorMessage =
+          error.error?.message ||
+          "Impossible de compléter l'inscription.";
+      }
+    });
+  }
+
+  // CU06 - Cancel Sign-Up
+  cancelRegistration(registration: Registration): void {
+    if (!this.isHiker || this.registrationLoading) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      'Voulez-vous vraiment annuler votre inscription ?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.registrationLoading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.registrationService.cancelSignUp(
+      registration.registrationId
+    ).subscribe({
+      next: () => {
+        this.registrationLoading = false;
+
+        this.registrations = this.registrations.filter(
+          item =>
+            item.registrationId !== registration.registrationId
+        );
+
+        this.successMessage =
+          'Votre inscription a été annulée.';
+
+        this.loadHikes();
+        this.loadRegistrations();
+      },
+      error: (error) => {
+        this.registrationLoading = false;
+        this.errorMessage =
+          error.error?.message ||
+          "Impossible d'annuler votre inscription.";
+      }
+    });
+  }
+
+  registrationStatusLabel(status: string): string {
+    switch (status) {
+      case 'CONFIRMED':
+        return 'Inscription confirmée';
+      case 'WAITLISTED':
+        return "Sur la liste d'attente";
+      case 'CANCELLED':
+        return 'Inscription annulée';
+      default:
+        return status;
+    }
+  }
+
 }
