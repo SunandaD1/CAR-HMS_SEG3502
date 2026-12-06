@@ -58,6 +58,10 @@
     {{ errorMessage }}
   </p>
 
+  <p class="success" *ngIf="successMessage">
+  {{ successMessage }}
+  </p>
+
   <p *ngIf="!loading && !errorMessage && hikes.length === 0">
     Aucune randonnée disponible.
   </p>
@@ -72,7 +76,7 @@
         <span
           class="status"
           [ngClass]="hike.status.toLowerCase()">
-          {{ hike.status }}
+          {{ statusLabel(hike.status) }}     
         </span>
       </div>
 
@@ -103,7 +107,68 @@
         Compatible avec votre niveau
       </p>
 
+      <button
+        *ngIf="canCancel(hike)"
+        class="danger-button"
+        (click)="openCancellation(hike)">
+
+        Annuler la randonnée
+
+      </button>
+
     </article>
+
+  </div>
+
+</div>
+
+<div class="modal-overlay" *ngIf="selectedHike">
+
+  <div class="modal">
+
+    <h2>Annuler la randonnée</h2>
+
+    <p>
+      Voulez-vous vraiment annuler
+      <strong>{{ selectedHike.title }}</strong> ?
+    </p>
+
+    <label for="reason">
+      Raison de l'annulation
+    </label>
+
+    <textarea
+      id="reason"
+      [(ngModel)]="cancellationReason"
+      rows="4"
+      placeholder="Indiquez la raison de l'annulation">
+    </textarea>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div class="modal-actions">
+
+      <button
+        class="danger-button"
+        [disabled]="!cancellationReason.trim() || cancelling"
+        (click)="confirmCancellation()">
+
+        {{ cancelling ? 'Annulation...' : 'Confirmer' }}
+
+      </button>
+
+      <button
+        class="secondary"
+        [disabled]="cancelling"
+        (click)="closeCancellation()">
+
+        Retour
+
+      </button>
+
+    </div>
 
   </div>
 
