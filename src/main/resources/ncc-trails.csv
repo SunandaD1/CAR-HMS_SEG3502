@@ -1,0 +1,4 @@
+trailId,name,startingPoint,difficulty,hikingAllowed,openingDate,closingDate
+TEST-01,Test Trail A,Test Parking A,BEGINNER,true,--05-01,--11-30
+TEST-02,Test Trail B,Test Parking B,INTERMEDIATE,true,--05-01,--11-30
+TEST-03,Test Trail C,Test Parking C,ADVANCED,true,--05-01,--11-30
