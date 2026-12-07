@@ -1,0 +1,89 @@
+﻿<section class="register-card">
+
+  <h1>Inscription</h1>
+  <p>Devenez membre du Club de randonn&eacute;e du Cairn.</p>
+
+  <form #registrationForm="ngForm" (ngSubmit)="register()">
+
+    <h2>Compte</h2>
+
+    <label>Code d'invitation</label>
+    <input name="invitationCode"
+      [(ngModel)]="form.invitationCode" required>
+
+    <label>Courriel</label>
+    <input type="email" name="email"
+      [(ngModel)]="form.email" required email>
+
+    <label>Mot de passe</label>
+    <input type="password" name="password"
+      [(ngModel)]="form.password" required>
+
+    <h2>Informations personnelles</h2>
+
+    <label>Pr&eacute;noms</label>
+    <input name="firstNames"
+      [(ngModel)]="form.firstNames" required>
+
+    <label>Nom de famille</label>
+    <input name="lastName"
+      [(ngModel)]="form.lastName" required>
+
+    <label>T&eacute;l&eacute;phone</label>
+    <input type="tel" name="phone"
+      [(ngModel)]="form.phone"
+      pattern="[0-9]{10}" required>
+
+    <label>Adresse</label>
+    <input name="address"
+      [(ngModel)]="form.address" required>
+
+    <label>Date de naissance</label>
+    <input type="date" name="birthDate"
+      [(ngModel)]="form.birthDate" required>
+
+    <h2>Contact d'urgence</h2>
+
+    <label>Nom du contact</label>
+    <input name="emergencyContactName"
+      [(ngModel)]="form.emergencyContactName" required>
+
+    <label>T&eacute;l&eacute;phone du contact</label>
+    <input type="tel" name="emergencyContactPhone"
+      [(ngModel)]="form.emergencyContactPhone"
+      pattern="[0-9]{10}" required>
+
+    <h2>Profil de randonn&eacute;e</h2>
+
+    <label>Niveau</label>
+    <select name="skillLevel"
+      [(ngModel)]="form.skillLevel">
+      <option value="BEGINNER">D&eacute;butant</option>
+      <option value="INTERMEDIATE">Interm&eacute;diaire</option>
+      <option value="ADVANCED">Avanc&eacute;</option>
+      <option value="EXPERT">Expert</option>
+    </select>
+
+    <label>Nom du tuteur (si mineur)</label>
+    <input name="guardianName"
+      [(ngModel)]="form.guardianName">
+
+    <label class="waiver">
+      <input type="checkbox" name="waiverAccepted"
+        [(ngModel)]="form.waiverAccepted" required>
+      J'accepte la d&eacute;charge de responsabilit&eacute;.
+    </label>
+
+    <p class="error" role="alert" *ngIf="error">
+      {{ error }}
+    </p>
+
+    <button type="submit"
+      [disabled]="loading || registrationForm.invalid">
+      {{ loading ? 'Inscription...' : "S'inscrire" }}
+    </button>
+
+    <a routerLink="/login">Vous avez d&eacute;j&agrave; un compte ?</a>
+
+  </form>
+</section>
