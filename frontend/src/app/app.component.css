@@ -15,3 +15,28 @@
 .brand-description {
   font-size: 14px;
 }
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links button {
+  background: white;
+  color: #244b38;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.navbar {
+  flex-wrap: wrap;
+  gap: 16px;
+}

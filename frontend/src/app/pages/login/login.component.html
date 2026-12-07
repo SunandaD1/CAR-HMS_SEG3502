@@ -1,0 +1,39 @@
+﻿<section class="login-card">
+
+  <h1>Connexion</h1>
+  <p>Bienvenue au Club de randonnee du Cairn.</p>
+
+  <form (ngSubmit)="login()">
+
+    <label for="email">Courriel</label>
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      autocomplete="username"
+      required
+    />
+
+    <label for="password">Mot de passe</label>
+    <input
+      id="password"
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      autocomplete="current-password"
+      required
+    />
+
+    <p class="error" role="alert" *ngIf="error">
+      {{ error }}
+    </p>
+
+    <button
+      type="submit"
+      [disabled]="loading || !email || !password">
+      {{ loading ? 'Connexion...' : 'Se connecter' }}
+    </button>
+
+  </form>
+</section>

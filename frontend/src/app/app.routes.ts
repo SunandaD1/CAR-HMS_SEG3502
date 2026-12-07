@@ -1,7 +1,7 @@
-import { Routes } from '@angular/router';
+﻿import { Routes } from '@angular/router';
 import { HikeListComponent } from './pages/hike-list/hike-list.component';
 import { CreateHikeComponent } from './pages/create-hike/create-hike.component';
-
+import { LoginComponent } from './pages/login/login.component';
 
 export const routes: Routes = [
   {
@@ -16,5 +16,9 @@ export const routes: Routes = [
   {
     path: 'organizer/create-hike',
     component: CreateHikeComponent
+  },
+  {
+    path: 'login',
+    component: LoginComponent
   }
 ];
