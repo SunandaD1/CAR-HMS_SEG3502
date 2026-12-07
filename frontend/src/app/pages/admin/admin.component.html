@@ -1,0 +1,66 @@
+﻿<section class="register-card">
+
+  <h1>Administration des randonneurs</h1>
+
+  <form #adminForm="ngForm" (ngSubmit)="save()">
+
+    <label>Randonneur</label>
+    <select name="selectedId"
+      [(ngModel)]="selectedId"
+      (ngModelChange)="selectHiker()" required>
+
+      <option value="">Choisir un randonneur</option>
+
+      <option *ngFor="let h of hikers" [value]="h.hikerId">
+        {{ h.fullName }} ({{ h.email }})
+      </option>
+    </select>
+
+    <label>Statut d'adh&eacute;sion</label>
+    <select name="membershipStatus"
+      [(ngModel)]="membershipStatus">
+      <option value="ACTIVE">Actif</option>
+      <option value="EXPIRED">Expir&eacute;</option>
+      <option value="SUSPENDED">Suspendu</option>
+    </select>
+
+    <label class="waiver">
+      <input type="checkbox" name="assignCertification"
+        [(ngModel)]="assignCertification">
+      Attribuer ou modifier une certification
+    </label>
+
+    <ng-container *ngIf="assignCertification">
+
+      <label>Num&eacute;ro du certificat</label>
+      <input name="certificateNumber"
+        [(ngModel)]="certificateNumber" required>
+
+      <label>Date de d&eacute;livrance</label>
+      <input type="date" name="certificationIssueDate"
+        [(ngModel)]="certificationIssueDate" required>
+
+      <label>Date d'expiration</label>
+      <input type="date" name="certificationExpiryDate"
+        [(ngModel)]="certificationExpiryDate" required>
+
+      <label>Niveau du chef de randonn&eacute;e</label>
+      <select name="organizerLevel" [(ngModel)]="organizerLevel">
+        <option value="BEGINNER">D&eacute;butant</option>
+        <option value="INTERMEDIATE">Interm&eacute;diaire</option>
+        <option value="ADVANCED">Avanc&eacute;</option>
+        <option value="EXPERT">Expert</option>
+      </select>
+
+    </ng-container>
+
+    <p role="status" *ngIf="message">{{ message }}</p>
+    <p class="error" role="alert" *ngIf="error">{{ error }}</p>
+
+    <button type="submit"
+      [disabled]="saving || adminForm.invalid">
+      Enregistrer
+    </button>
+
+  </form>
+</section>

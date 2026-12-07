@@ -1,10 +1,14 @@
-﻿import { RegisterComponent } from './pages/register/register.component';
+﻿import { ProfileComponent } from './pages/profile/profile.component';
+import { AdminComponent } from './pages/admin/admin.component';
+import { RegisterComponent } from './pages/register/register.component';
 import { Routes } from '@angular/router';
 import { HikeListComponent } from './pages/hike-list/hike-list.component';
 import { CreateHikeComponent } from './pages/create-hike/create-hike.component';
 import { LoginComponent } from './pages/login/login.component';
 
 export const routes: Routes = [
+  { path: 'profile', component: ProfileComponent },
+  { path: 'admin/hikers', component: AdminComponent },
   { path: 'register', component: RegisterComponent },
   {
     path: '',
@@ -24,4 +28,5 @@ export const routes: Routes = [
     component: LoginComponent
   }
 ];
+
 

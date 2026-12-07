@@ -1,0 +1,56 @@
+﻿<section class="register-card">
+
+  <h1>Mon profil</h1>
+
+  <p class="error" role="alert" *ngIf="error">{{ error }}</p>
+  <p role="status" *ngIf="message">{{ message }}</p>
+
+  <form *ngIf="profile as p"
+        #profileForm="ngForm"
+        (ngSubmit)="save()">
+
+    <label>Courriel (non modifiable)</label>
+    <input [value]="p.email" disabled>
+
+    <label>Statut d'adh&eacute;sion</label>
+    <input [value]="p.membershipStatus" disabled>
+
+    <label>Pr&eacute;noms</label>
+    <input name="firstNames" [(ngModel)]="p.firstNames" required>
+
+    <label>Nom de famille</label>
+    <input name="lastName" [(ngModel)]="p.lastName" required>
+
+    <label>T&eacute;l&eacute;phone</label>
+    <input name="phone" [(ngModel)]="p.phone"
+      pattern="[0-9]{10}" required>
+
+    <label>Adresse</label>
+    <input name="address" [(ngModel)]="p.address" required>
+
+    <h2>Contact d'urgence</h2>
+
+    <label>Nom du contact</label>
+    <input name="emergencyContactName"
+      [(ngModel)]="p.emergencyContactName" required>
+
+    <label>T&eacute;l&eacute;phone du contact</label>
+    <input name="emergencyContactPhone"
+      [(ngModel)]="p.emergencyContactPhone"
+      pattern="[0-9]{10}" required>
+
+    <label>Niveau</label>
+    <select name="skillLevel" [(ngModel)]="p.skillLevel">
+      <option value="BEGINNER">D&eacute;butant</option>
+      <option value="INTERMEDIATE">Interm&eacute;diaire</option>
+      <option value="ADVANCED">Avanc&eacute;</option>
+      <option value="EXPERT">Expert</option>
+    </select>
+
+    <button type="submit"
+      [disabled]="saving || profileForm.invalid">
+      Enregistrer les modifications
+    </button>
+
+  </form>
+</section>

@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, switchMap, tap } from 'rxjs';
 
 export interface AuthenticatedUser {
+  userId: string;
   email: string;
   roles: string[];
 }
@@ -80,3 +81,4 @@ export class AuthService {
     ) ?? false;
   }
 }
+

@@ -1,0 +1,59 @@
+﻿.register-card {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 32px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+h1, h2 {
+  color: #244b38;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+.waiver {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 14px;
+  background: #244b38;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+a {
+  color: #244b38;
+  text-align: center;
+}
+
+.error {
+  color: #a12626;
+}
