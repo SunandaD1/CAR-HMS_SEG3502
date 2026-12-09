@@ -1,4 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  DestroyRef,
+  inject
+} from '@angular/core';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AuthService } from '../../services/auth.service';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -41,15 +50,33 @@ export class HikeListComponent implements OnInit {
   isOrganizer = false;
   currentUserId = '';
 
+  private destroyRef = inject(DestroyRef);
+
   constructor(
     private hikeService: HikeService,
-    private registrationService: RegistrationService
+    private registrationService: RegistrationService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    this.loadHikes();
-    this.loadRegistrations();
+    this.authService.user$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(user => {
 
+        this.currentUserId = user?.userId ?? '';
+
+        this.isOrganizer =
+          user?.roles.includes('ROLE_ORGANIZER') ?? false;
+
+        this.isHiker =
+          user?.roles.includes('ROLE_HIKER') ?? false;
+
+        this.registrations = [];
+
+        this.loadHikes();
+        this.loadRegistrations();
+
+      });
   }
 
   loadHikes(): void {
