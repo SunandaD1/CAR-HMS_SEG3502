@@ -1,0 +1,28 @@
+﻿<section class="reminder-panel">
+
+  <h1>Rappels de randonn&eacute;e</h1>
+
+  <p>
+    Les rappels sont envoy&eacute;s automatiquement
+    la veille des randonn&eacute;es.
+  </p>
+
+  <p>
+    Ce bouton permet de d&eacute;clencher
+    manuellement les rappels pour les tests.
+  </p>
+
+  <button
+    type="button"
+    (click)="runReminders()"
+    [disabled]="loading">
+
+    {{ loading ? 'Envoi en cours...' : 'Envoyer les rappels' }}
+
+  </button>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+
+  <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+
+</section>
