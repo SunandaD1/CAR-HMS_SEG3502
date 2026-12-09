@@ -1,4 +1,5 @@
-﻿import { RemindersComponent } from './pages/reminders/reminders.component';
+﻿import { TrailReportComponent } from './pages/trail-report/trail-report.component';
+import { RemindersComponent } from './pages/reminders/reminders.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { AdminComponent } from './pages/admin/admin.component';
 import { RegisterComponent } from './pages/register/register.component';
@@ -8,6 +9,7 @@ import { CreateHikeComponent } from './pages/create-hike/create-hike.component';
 import { LoginComponent } from './pages/login/login.component';
 
 export const routes: Routes = [
+  { path: 'admin/reports', component: TrailReportComponent },
   { path: 'admin/reminders', component: RemindersComponent },
   { path: 'profile', component: ProfileComponent },
   { path: 'admin/hikers', component: AdminComponent },
@@ -30,6 +32,7 @@ export const routes: Routes = [
     component: LoginComponent
   }
 ];
+
 
 
 

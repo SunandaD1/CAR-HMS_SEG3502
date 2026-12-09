@@ -1,0 +1,72 @@
+﻿<section class="report-panel">
+
+  <h1>Rapport d'utilisation des sentiers</h1>
+
+  <p>Consultez les statistiques d'un sentier pour une periode donnee.</p>
+
+  <form (ngSubmit)="generateReport()">
+
+    <label for="trail">Sentier</label>
+
+    <select id="trail" name="trail" [(ngModel)]="trailId" required>
+      <option value="">Selectionner un sentier</option>
+
+      <option *ngFor="let trail of trails" [value]="trail.trailId">
+        {{ trail.name }}
+      </option>
+    </select>
+
+    <label for="startDate">Date de debut</label>
+
+    <input
+      id="startDate"
+      name="startDate"
+      type="date"
+      [(ngModel)]="startDate"
+      required>
+
+    <label for="endDate">Date de fin</label>
+
+    <input
+      id="endDate"
+      name="endDate"
+      type="date"
+      [(ngModel)]="endDate"
+      required>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Chargement...' : 'Generer le rapport' }}
+    </button>
+
+  </form>
+
+  <p class="error" *ngIf="error" role="alert">{{ error }}</p>
+
+  <section *ngIf="report as result" class="results">
+
+    <h2>{{ result.trailName }}</h2>
+
+    <p>Periode : {{ result.startDate }} au {{ result.endDate }}</p>
+
+    <div class="statistics">
+
+      <div class="stat">
+        <strong>{{ result.totalHikes }}</strong>
+        <span>Randonnées</span>
+      </div>
+
+      <div class="stat">
+        <strong>{{ result.totalParticipants }}</strong>
+        <span>Participants</span>
+      </div>
+
+      <div class="stat">
+        <strong>{{ result.cancelledHikes }}</strong>
+        <span>Randonnées annulées</span>
+      </div>
+
+    </div>
+
+  </section>
+
+</section>
