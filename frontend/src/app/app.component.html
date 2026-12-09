@@ -19,7 +19,8 @@
         Cr&eacute;er une randonn&eacute;e
       </a>
 
-      <a *ngIf="auth.hasRole('HIKER')" routerLink="/profile">Mon profil</a><a *ngIf="auth.hasRole('ADMIN')" routerLink="/admin/hikers">Administration</a><span>{{ user.email }}</span>
+      <a *ngIf="auth.hasRole('HIKER')" routerLink="/profile">Mon profil</a><a *ngIf="auth.hasRole('ADMIN')" routerLink="/admin/hikers">Administration</a><a *ngIf="auth.hasRole('ADMIN')" routerLink="/admin/reminders">Rappels</a>
+<span>{{ user.email }}</span>
 
       <button type="button" (click)="logout()">
         D&eacute;connexion
@@ -42,5 +43,6 @@
 <main>
   <router-outlet></router-outlet>
 </main>
+
 
 
