@@ -250,16 +250,9 @@ Le randonneur authentifié consulte les randonnées disponibles et sélectionne 
 
 ## 7. Déclaration relative à l'IA générative
 
-ChatGPT (OpenAI, GPT-6.2) a été utilisé pour :
+ChatGPT (OpenAI, GPT-6.2) a été utilisé comme outil d'assistance générale, notamment pour la programmation et la génération de portions de code, le débogage, la conception technique, la rédaction de la documentation et le montage de la vidéo de démonstration.
 
-- Assister l'implémentation du backend Kotlin/Spring Boot et du frontend Angular/TypeScript, notamment les contrôleurs REST, la persistance, les composants et les services.
-- Identifier et corriger les erreurs de compilation et d'intégration.
-- Générer la maquette filaire 
-  
-
-Les résultats ont été vérifiés par la révision du code, la compilation du backend et du frontend, l'exécution des tests automatisés et la vérification manuelle des fonctionnalités de l'application.
-
----
+Les résultats obtenus ont été examinés et validés par les membres de l'équipe au moyen de la révision du code, de la compilation, des tests automatisés et des vérifications fonctionnelles.
 
 
 ## 8. Démonstration

@@ -88,13 +88,3 @@ Les données sont importées automatiquement dans PostgreSQL au démarrage du ba
 Les secteurs servent de zones de départ approximatives. Seuls les segments admissibles à la randonnée toute l'année et disposant des informations nécessaires ont été retenus.
 
 Source : https://ncc-hub-ncc-ccn.hub.arcgis.com/datasets/c0b7abc0c9a74a0285807ea257ae4e00_1/about
-
-## Données des sentiers de la CCN
-
-Le fichier `src/main/resources/ncc-trails.csv` contient 330 segments officiels de la CCN et quatre entrées fictives de démonstration.
-
-Les données sont importées automatiquement dans PostgreSQL au démarrage du backend. Le fichier source `Paths_and_Trails.csv` est conservé pour assurer la traçabilité.
-
-Les secteurs servent de zones de départ approximatives. Seuls les segments admissibles à la randonnée toute l'année et disposant des informations nécessaires ont été retenus.
-
-Source : https://ncc-hub-ncc-ccn.hub.arcgis.com/datasets/c0b7abc0c9a74a0285807ea257ae4e00_1/about
