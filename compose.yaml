@@ -1,4 +1,4 @@
-services:
+﻿services:
 
   postgres:
     image: postgres:16-alpine
@@ -31,6 +31,7 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: 1025
       MAIL_FROM: no-reply@example.com
+      APP_WEATHER_ENABLED: ${APP_WEATHER_ENABLED:-true}
       TZ: America/Toronto
     depends_on:
       postgres:
@@ -49,4 +50,5 @@ services:
 
 volumes:
   postgres_data:
+
 

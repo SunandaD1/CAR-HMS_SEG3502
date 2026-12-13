@@ -19,7 +19,8 @@ class ReminderConfiguration {
         hikeRepository: HikeRepository,
         hikerRepository: HikerRepository,
         trailRepository: TrailRepository,
-        communicationFacade: CommunicationFacade
+        communicationFacade: CommunicationFacade,
+        reminderHistory: CARS_HMS.classproject.application.services.ReminderHistory
     ): SendHikeReminder {
 
         return SendHikeReminderImpl(
@@ -27,8 +28,10 @@ class ReminderConfiguration {
             hikeRepository,
             hikerRepository,
             trailRepository,
-            communicationFacade
+            communicationFacade,
+            reminderHistory
         )
     }
 }
+
 

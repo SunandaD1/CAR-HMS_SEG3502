@@ -3,12 +3,13 @@
 import CARS_HMS.classproject.application.services.WeatherService
 import CARS_HMS.classproject.domain.communication.WeatherForecast
 import org.springframework.stereotype.Service
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.web.client.RestClient
 import org.springframework.http.client.SimpleClientHttpRequestFactory
 import java.time.LocalDate
 
 @Service
-class WeatherServiceImpl : WeatherService {
+class WeatherServiceImpl(@Value("\${app.weather.enabled:true}") private val weatherEnabled: Boolean = true) : WeatherService {
 
     private val client = RestClient.builder()
         .requestFactory(
@@ -23,6 +24,8 @@ class WeatherServiceImpl : WeatherService {
         startingPoint: String,
         date: LocalDate
     ): WeatherForecast? {
+
+        if (!weatherEnabled) return null
 
         return try {
 
@@ -52,7 +55,7 @@ class WeatherServiceImpl : WeatherService {
 
             val response = client.get()
                 .uri(
-                    "https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=rain_sum,snowfall_sum&timezone=America%2FToronto&start_date={date}&end_date={date}",
+                    "https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=rain_sum,snowfall_sum&timezone=auto&start_date={date}&end_date={date}",
                     latitude,
                     longitude,
                     date.toString(),
@@ -85,3 +88,5 @@ class WeatherServiceImpl : WeatherService {
         }
     }
 }
+
+

@@ -1,4 +1,4 @@
-﻿import { Injectable, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 export interface RegisterHikerRequest {
@@ -67,7 +67,8 @@ export class HikerService {
       '/api/hikers/profile',
       {
         hikerId, firstNames, lastName, phone, address,
-        emergencyContactName, emergencyContactPhone, skillLevel
+        emergencyContactName, emergencyContactPhone, skillLevel,
+        actorId: hikerId, email: null
       }
     );
   }

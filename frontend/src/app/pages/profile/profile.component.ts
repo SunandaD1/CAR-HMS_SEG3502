@@ -1,4 +1,4 @@
-﻿import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -41,9 +41,9 @@ export class ProfileComponent implements OnInit {
         this.saving = false;
         this.message = 'Profil mis a jour avec succes.';
       },
-      error: () => {
+      error: err => {
         this.saving = false;
-        this.error = 'Modification impossible. Verifiez les informations.';
+        this.error = `Modification impossible (HTTP ${err.status}). ${err.error?.error || "Verifiez les informations."}`;
       }
     });
   }

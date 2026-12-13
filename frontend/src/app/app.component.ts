@@ -30,7 +30,7 @@ export class AppComponent implements OnInit {
 
     this.auth.logout().subscribe({
       next: () => {
-        this.router.navigate(['/login']);
+        this.router.navigate(['/hikes']);
       },
       error: () => {
         this.logoutError = 'Deconnexion impossible. Reessayez.';
@@ -38,3 +38,4 @@ export class AppComponent implements OnInit {
     });
   }
 }
+

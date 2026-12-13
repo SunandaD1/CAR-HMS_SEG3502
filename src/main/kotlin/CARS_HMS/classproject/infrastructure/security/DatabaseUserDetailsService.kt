@@ -11,7 +11,8 @@ import org.springframework.stereotype.Service
 @Service
 class DatabaseUserDetailsService(
     private val credentials: JpaUserCredentialRepository,
-    private val hikers: HikerRepository
+    private val hikers: HikerRepository,
+    private val loginAttempts: LoginAttemptService
 ) : UserDetailsService {
 
     override fun loadUserByUsername(username: String): UserDetails {
@@ -36,7 +37,9 @@ class DatabaseUserDetailsService(
 
         return User.withUsername(account.email)
             .password(account.passwordHash)
+            .accountLocked(loginAttempts.isLocked(account.email))
             .roles(*roles.toTypedArray())
             .build()
     }
 }
+

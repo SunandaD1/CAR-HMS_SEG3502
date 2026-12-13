@@ -11,7 +11,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository
 
 @Configuration
 @EnableWebSecurity
-class SecurityConfiguration {
+class SecurityConfiguration(private val loginAttempts: CARS_HMS.classproject.infrastructure.security.LoginAttemptService) {
 
     @Bean
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
@@ -41,6 +41,8 @@ class SecurityConfiguration {
             auth.requestMatchers("/api/organizer/**")
                 .hasRole("ORGANIZER")
 
+            auth.requestMatchers("/api/hikers/profile").hasRole("HIKER")
+
             auth.anyRequest().authenticated()
         }
 
@@ -49,11 +51,13 @@ class SecurityConfiguration {
             login.usernameParameter("email")
             login.passwordParameter("password")
 
-            login.successHandler { _, response, _ ->
+            login.successHandler { _, response, authentication ->
+                loginAttempts.succeeded(authentication.name)
                 response.status = HttpServletResponse.SC_OK
             }
 
-            login.failureHandler { _, response, _ ->
+            login.failureHandler { request, response, _ ->
+                request.getParameter("email")?.let { loginAttempts.failed(it) }
                 response.status =
                     HttpServletResponse.SC_UNAUTHORIZED
             }
@@ -86,3 +90,5 @@ class SecurityConfiguration {
         return http.build()
     }
 }
+
+

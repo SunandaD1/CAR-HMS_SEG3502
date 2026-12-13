@@ -14,9 +14,11 @@ class SendHikeReminderImpl(
     private val hikeRepository: HikeRepository,
     private val hikerRepository: HikerRepository,
     private val trailRepository: TrailRepository,
-    private val communicationFacade: CommunicationFacade
+    private val communicationFacade: CommunicationFacade,
+    private val reminderHistory: CARS_HMS.classproject.application.services.ReminderHistory? = null
 ) : SendHikeReminder {
 
+    @Synchronized
     override fun sendHikeReminders(
         request: SendHikeRemindersRequest
     ): Int {
@@ -58,6 +60,9 @@ class SendHikeReminderImpl(
                     .findById(registration.hikerId)
                     ?: continue
 
+                val reminderKey = "${hike.hikeId}:${hiker.hikerId}:$tomorrow"
+                if (reminderHistory?.wasSent(reminderKey) == true) continue
+
                 val sent = communicationFacade.sendReminder(
                     hiker,
                     hike,
@@ -66,6 +71,7 @@ class SendHikeReminderImpl(
                 )
 
                 if (sent) {
+                    reminderHistory?.markSent(reminderKey)
                     sentCount++
                 }
             }
@@ -74,3 +80,4 @@ class SendHikeReminderImpl(
         return sentCount
     }
 }
+

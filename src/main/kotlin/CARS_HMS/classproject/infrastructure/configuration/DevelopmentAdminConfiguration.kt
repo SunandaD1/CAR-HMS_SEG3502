@@ -13,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder
 class DevelopmentAdminConfiguration {
 
     @Bean
+    @org.springframework.core.annotation.Order(10)
     fun initializeDevelopmentAdmin(
         credentials: JpaUserCredentialRepository,
         encoder: PasswordEncoder
@@ -33,4 +34,5 @@ class DevelopmentAdminConfiguration {
         }
     }
 }
+
 
