@@ -1,4 +1,4 @@
-﻿# CAR-HMS - Livrable 3
+# CAR-HMS - Livrable 3
 
 ## 1. Page de couverture
 
@@ -44,7 +44,7 @@ Ce document présente l'infrastructure et l'intégration du système CAR-HMS, d�
 
 | Sunanda Datta | Implémentation des CU01 à CU06, développement des interfaces utilisateur associées, persistance des randonnées, des sentiers et des inscriptions, développement des adaptateurs Web, intégration de l'authentification, planification de la fermeture automatique des randonnées, tests, rédaction du rapport et préparation du script de démonstration. |
 
-| Mariella Azar | Implémentation des CU07 à CU12, développement des interfaces utilisateur associées, authentification et autorisation, persistance des randonneurs, intégration des services météorologiques et de courriel, planification des rappels et tests. |
+| Mariella Azar | Implémentation des CU07 à CU12, développement des interfaces Angular associées, authentification et autorisation, gestion des profils et des certifications, persistance des randonneurs, intégration des services météorologiques et de courriel, planification et déduplication des rappels, génération des rapports, verrouillage temporaire des comptes, configuration Docker Compose avec PostgreSQL et Mailpit, tests fonctionnels, rédaction du README et préparation de la vidéo de démonstration. |
 
 ---
 
