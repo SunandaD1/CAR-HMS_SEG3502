@@ -250,8 +250,57 @@ Le randonneur authentifié consulte les randonnées disponibles et sélectionne 
 
 ## 7. Déclaration relative à l'IA générative
 
+ChatGPT (OpenAI, GPT-6.2) a été utilisé pour :
+
+- Assister l'implémentation du backend Kotlin/Spring Boot et du frontend Angular/TypeScript, notamment les contrôleurs REST, la persistance, les composants et les services.
+- Identifier et corriger les erreurs de compilation et d'intégration.
+- Générer la maquette filaire 
+  
+
+Les résultats ont été vérifiés par la révision du code, la compilation du backend et du frontend, l'exécution des tests automatisés et la vérification manuelle des fonctionnalités de l'application.
+
+---
+
+
 ## 8. Démonstration
+
+La vidéo de démonstration présente le fonctionnement du système CAR-HMS dans son environnement Docker Compose, les interactions avec l'interface utilisateur, les fonctionnalités associées aux différents rôles ainsi que les principaux cas d'utilisation.
+
+Elle présente également les mécanismes de fermeture des randonnées, d'envoi des rappels et de gestion de l'indisponibilité du service météorologique externe.
 
 **Lien vers la vidéo de démonstration :** [À compléter]
 
+---
+
 ## 9. Références
+
+### Documents du cours
+
+- Kalala, K. (2026). *CAR-Req-01 — Document d'exigences du système CAR-HMS*. Université d'Ottawa.
+- Kalala, K. (2026). *SEG3502 — Projet d'automne 2026 : Livrable 3*. Université d'Ottawa.
+
+### Documentation technique
+
+- Kotlin — [Documentation officielle](https://kotlinlang.org/docs/home.html)
+- Spring Boot — [Documentation officielle](https://docs.spring.io/spring-boot/)
+- Spring Security — [Documentation officielle](https://docs.spring.io/spring-security/reference/)
+- Spring Data JPA — [Documentation officielle](https://docs.spring.io/spring-data/jpa/reference/)
+- Angular — [Documentation officielle](https://angular.dev/)
+- TypeScript — [Documentation officielle](https://www.typescriptlang.org/docs/)
+- PostgreSQL — [Documentation officielle](https://www.postgresql.org/docs/)
+- H2 Database — [Documentation officielle](https://www.h2database.com/)
+- Docker Compose — [Documentation officielle](https://docs.docker.com/compose/)
+- Nginx — [Documentation officielle](https://nginx.org/en/docs/)
+- Cucumber — [Documentation officielle](https://cucumber.io/docs/)
+- Mailpit — [Documentation officielle](https://mailpit.axllent.org/)
+- Open-Meteo — [Documentation de l'API météorologique](https://open-meteo.com/en/docs)
+- Mermaid — [Documentation officielle](https://mermaid.js.org/)
+
+### Intelligence artificielle générative
+
+- OpenAI — [ChatGPT](https://chatgpt.com/)
+- LLM Guidelines — [Declare Usage](https://llm-guidelines.org/guidelines/declare-usage/)
+
+### Dépôt du projet
+
+- [CAR-HMS — Dépôt GitHub, branche livrable3](https://github.com/SunandaD1/CAR-HMS_SEG3502/tree/livrable3)
