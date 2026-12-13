@@ -200,9 +200,53 @@ flowchart TD
 
 ## 6. Conception de l'expérience utilisateur
 
-### 6.1 Maquettes filaires
+L'interface utilisateur de CAR-HMS est conçue pour faciliter la navigation et l'accès aux fonctionnalités selon le rôle de l'utilisateur.
+
+### 6.1 Maquette filaire
+
+La maquette filaire suivante présente la disposition des principaux composants de l'interface de consultation des randonnées : la barre de navigation, les filtres de recherche, les fiches de randonnée, les informations relatives aux inscriptions et les boutons d'action.
+
+![Maquette filaire des randonnées](maquette-randonnees.PNG)
+
+*Figure 2 — Maquette filaire de l'interface de consultation des randonnées.*
 
 ### 6.2 Storyboards
+
+Les storyboards suivants illustrent le flux des vues pour les quatre cas d'utilisation demandés. Ils sont réalisés à partir de captures d'écran de la vidéo de démonstration du système.
+
+#### 6.2.1 Connexion
+
+L'utilisateur saisit son courriel et son mot de passe. Si les identifiants sont incorrects, un message d'erreur est affiché. Lorsque l'authentification réussit, l'utilisateur accède aux fonctionnalités correspondant à son rôle.
+
+![Storyboard de connexion](storyboard-connexion.jpg)
+
+*Figure 3 — Flux des vues pour la connexion.*
+
+#### 6.2.2 Déconnexion
+
+L'utilisateur sélectionne le bouton de déconnexion dans la barre de navigation. Le système met fin à sa session et le redirige vers l'interface publique.
+
+![Storyboard de déconnexion](storyboard-deconnexion.jpg)
+
+*Figure 4 — Flux des vues pour la déconnexion.*
+
+#### 6.2.3 Créer une randonnée (CU02)
+
+L'organisateur accède au formulaire de création, sélectionne un sentier et renseigne les informations nécessaires. Après validation, la randonnée créée apparaît dans la liste des randonnées.
+
+![Storyboard de création d'une randonnée](storyboard-creation.jpg)
+
+*Figure 5 — Flux des vues pour la création d'une randonnée.*
+
+#### 6.2.4 S'inscrire à une randonnée (CU05)
+
+Le randonneur authentifié consulte les randonnées disponibles et sélectionne celle à laquelle il souhaite participer. Le système confirme son inscription ou le place sur la liste d'attente selon la capacité disponible.
+
+![Storyboard d'inscription à une randonnée](storyboard-inscription.jpg)
+
+*Figure 6 — Flux des vues pour l'inscription à une randonnée.*
+
+---
 
 ## 7. Déclaration relative à l'IA générative
 
