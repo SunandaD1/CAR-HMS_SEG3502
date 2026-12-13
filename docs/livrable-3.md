@@ -52,7 +52,7 @@ Les hypothèses et décisions suivantes ont été retenues lors de la mise en œ
 - Les rappels de randonnée sont planifiés quotidiennement à 9 h par défaut, selon le fuseau horaire America/Toronto. Un administrateur peut également déclencher leur envoi manuellement afin de faciliter la démonstration.
 - Mailpit est utilisé pour tester l'envoi et la réception des courriels dans l'environnement local.
 - Les comptes de démonstration et les codes d'invitation préconfigurés sont réservés aux environnements de développement et de démonstration.
-- Les données des sentiers sont importées à partir d'un fichier CSV. Les données TEST et DEMO sont fictives et permettent de tester les fonctionnalités du système. L'intégration des données officielles de la CCN demeure une limite de cette version.
+- Les données des sentiers sont importées dans PostgreSQL au démarrage de l'application. Le fichier ncc-trails.csv contient 330 segments issus du jeu de données officiel Paths and Trails de la CCN, ainsi que quatre entrées fictives TEST et DEMO. Seuls les segments autorisant la randonnée pédestre toute l'année, avec un nom, un secteur renseigné et une difficulté reconnue, ont été retenus. Le secteur représente une zone de départ approximative et non un point de rencontre précis. Les niveaux de difficulté sont adaptés aux catégories du domaine. La couverture des sentiers saisonniers et les fermetures temporaires demeurent des limites de cette version.
 
 ### 4.2 Modifications apportées aux couches domaine et application
 
@@ -268,7 +268,7 @@ La vidéo de démonstration présente le fonctionnement du système CAR-HMS dans
 
 Elle présente également les mécanismes de fermeture des randonnées, d'envoi des rappels et de gestion de l'indisponibilité du service météorologique externe.
 
-**Lien vers la vidéo de démonstration :** [À compléter]
+**Lien vers la vidéo de démonstration :** [Visionner la vidéo de démonstration](https://drive.google.com/file/d/19mObxBfpRTY78gU6HeuZRJKWznlN6aj4/view?usp=sharing)
 
 ---
 
@@ -304,3 +304,6 @@ Elle présente également les mécanismes de fermeture des randonnées, d'envoi 
 ### Dépôt du projet
 
 - [CAR-HMS — Dépôt GitHub, branche livrable3](https://github.com/SunandaD1/CAR-HMS_SEG3502/tree/livrable3)
+
+
+- Commission de la capitale nationale (CCN) - [Paths and Trails, données ouvertes](https://ncc-hub-ncc-ccn.hub.arcgis.com/datasets/c0b7abc0c9a74a0285807ea257ae4e00_1/about). Données téléchargées le 13 décembre 2026.

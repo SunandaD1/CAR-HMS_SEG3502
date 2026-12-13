@@ -78,3 +78,23 @@ docker compose up -d --force-recreate backend
 Les données de sentiers TEST et DEMO sont fictives ; elles ne constituent pas une réplication officielle des données NCC. Le verrouillage des comptes est conservé en mémoire et réinitialisé au redémarrage. La déduplication des rappels est conçue pour une instance backend ; une panne entre l’envoi SMTP et la sauvegarde peut entraîner un doublon. Les identifiants et la configuration Docker par défaut sont réservés à la démonstration locale.
 
 Rapport : [docs/livrable-3.md](docs/livrable-3.md).
+
+## Données des sentiers de la CCN
+
+Le fichier `src/main/resources/ncc-trails.csv` contient 330 segments officiels de la CCN et quatre entrées fictives de démonstration.
+
+Les données sont importées automatiquement dans PostgreSQL au démarrage du backend. Le fichier source `Paths_and_Trails.csv` est conservé pour assurer la traçabilité.
+
+Les secteurs servent de zones de départ approximatives. Seuls les segments admissibles à la randonnée toute l'année et disposant des informations nécessaires ont été retenus.
+
+Source : https://ncc-hub-ncc-ccn.hub.arcgis.com/datasets/c0b7abc0c9a74a0285807ea257ae4e00_1/about
+
+## Données des sentiers de la CCN
+
+Le fichier `src/main/resources/ncc-trails.csv` contient 330 segments officiels de la CCN et quatre entrées fictives de démonstration.
+
+Les données sont importées automatiquement dans PostgreSQL au démarrage du backend. Le fichier source `Paths_and_Trails.csv` est conservé pour assurer la traçabilité.
+
+Les secteurs servent de zones de départ approximatives. Seuls les segments admissibles à la randonnée toute l'année et disposant des informations nécessaires ont été retenus.
+
+Source : https://ncc-hub-ncc-ccn.hub.arcgis.com/datasets/c0b7abc0c9a74a0285807ea257ae4e00_1/about
