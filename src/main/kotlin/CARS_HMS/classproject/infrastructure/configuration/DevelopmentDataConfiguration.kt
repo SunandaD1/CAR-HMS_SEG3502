@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Profile
 
 @Configuration
-@Profile("dev")
+@Profile("dev", "docker")
 class DevelopmentDataConfiguration {
 
     @Bean
@@ -16,13 +16,24 @@ class DevelopmentDataConfiguration {
         invitations: JpaInvitationCodeRepository
     ): CommandLineRunner {
         return CommandLineRunner {
-            if (!invitations.existsById("DEV-INVITE-001")) {
-                invitations.save(
-                    InvitationCodeEntity(
-                        code = "DEV-INVITE-001",
-                        used = false
+
+            val codes = listOf(
+                "DEV-INVITE-001",
+                "DEV-INVITE-002",
+                "DEV-INVITE-003",
+                "DEV-INVITE-004",
+                "DEV-INVITE-005"
+            )
+
+            codes.forEach { code ->
+                if (!invitations.existsById(code)) {
+                    invitations.save(
+                        InvitationCodeEntity(
+                            code = code,
+                            used = false
+                        )
                     )
-                )
+                }
             }
         }
     }
